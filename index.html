@@ -1,9 +1,11 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Los Osos Climate Guide</title>
-<meta name="description" content="A regular persons guide to the published science on climate change in Los Osos and Morro Bay.">
+<meta name="description" content="A plain-language guide to the published science on climate change in Los Osos and Morro Bay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- system fonts; no web fonts -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
 /* Layout concept: a field guide on fog-paper. Hero skyline of the Rock and the Morros under drifting fog, then one chapter per question, each with a short answer, graded findings, a figure, and an honest "still unknown" box. */
 :root {
@@ -492,6 +494,11 @@ a { color:#15509e; }
 .bar-eelgrass,.bar-brant,.bar-monarch,.bar-water,.bar-salt { fill:#15509e; }
 .dot.add { background:#15509e; }
 .staff .band,.staff .bandlab { fill:#8a8a8a; }
+#floodmap { height: 380px; width: 100%; border: 1px solid #dcdcdc; background: #eef1f2; }
+.leaflet-container { font-family: inherit; }
+.fllev { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+.fllev button { font: inherit; font-size: 0.86rem; font-weight: 600; border: 0; background: transparent; color: #565656; padding: 7px 12px 9px; border-bottom: 2px solid transparent; cursor: pointer; }
+.fllev button[aria-pressed=true] { color: #141414; border-bottom-color: #15509e; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -505,13 +512,8 @@ a { color:#15509e; }
   <div class="wrap hero-text">
     <p class="tag">Los Osos · Baywood Park · Cuesta-by-the-Sea · Morro Bay</p>
     <h1>What climate change means for Los Osos and Morro Bay</h1>
-    <p class="lede">I grew up in Los Osos and I have watched this place change for 28 years. After Morro Bay High School, I got my BA in earth science at UC Berkeley and my MS in geology at CU Boulder, where I am now a PhD student. On my most recent trip home it hit me how little of what we actually know about our coast has reached the people who live here, at least in a form you can use.
-
-Most folks I talk to around town are asking the same thing. What is a warming world going to do to the bay, the fog, and the birds? So I went through the research and wrote down what it actually says, and where it still comes up short.
-
-I am not an oceanographer or a climatologist. Honestly, I study ice, glaciers and rock glaciers in high, cold places about as far from the California coast as you can get. What I am good at, after all that school, is reading research and condensing it down.
-
-One thing all that training drills in. A paper getting published does not mean everyone agrees, or that the question is closed. Science does not move in a straight line. Findings get revised, argued over, and sometimes overturned. So where the science here is still unsettled, I say so. Every claim links back to the study or the local record it came from, so you can follow it yourself.</p>
+    <p class="lede">I grew up in Los Osos, and these days most people I talk to here are asking some version of the same question. What is a warming world going to do to the bay, the fog, and the birds? So I went through the science and wrote down what it actually says, and where it still comes up short. Every claim links back to the study or the local monitoring record it came from, so you can check it yourself.</p>
+    <p class="meta">Updated December 2026</p>
   </div>
   <svg class="skyline" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Silhouette of Morro Rock, the sandspit, and the chain of volcanic peaks behind the bay, with fog drifting across">
     <path class="far" d="M0 150 C150 120 300 132 420 118 S700 104 860 114 S1100 98 1200 112 L1200 250 L0 250 Z"/>
@@ -653,6 +655,18 @@ One thing all that training drills in. A paper getting published does not mean e
             </div>
             <p class="slr-desc" id="slr-desc"></p>
             <figcaption>Feet above average sea level in the year 2000, at the Port San Luis tide gauge. The values include local land motion. The shaded bar marks the state's likely range for 2100.<a class="ref" href="#r3">3</a><a class="ref" href="#r4">4</a></figcaption>
+          </figure>
+          <figure class="fig" style="margin:0">
+            <h3>Flood map</h3>
+            <p class="sub">Land below the high-tide line as seas rise. Pick an amount, then pan and zoom.</p>
+            <div class="fllev" id="fllev" role="group" aria-label="Sea level rise amount">
+              <button type="button" data-ft="1" aria-pressed="true">1 ft</button>
+              <button type="button" data-ft="2" aria-pressed="false">2 ft</button>
+              <button type="button" data-ft="3" aria-pressed="false">3 ft</button>
+              <button type="button" data-ft="6" aria-pressed="false">6 ft</button>
+            </div>
+            <div id="floodmap"></div>
+            <figcaption>Blue shows land that falls below the high-tide line after sea level rises by the chosen amount. About 1 to 3 feet covers the likely range for 2100 here, and 6 feet is near the worst-case High scenario. This is NOAA's screening model. It shows the scale of flooding, not the exact edge, and leaves out waves, erosion, and storms, so a real storm reaches farther. Map data from NOAA Office for Coastal Management.</figcaption>
           </figure>
           <div class="unknown">
             <span class="conf"><svg><use href="#i-unknown"/></svg>Still unknown</span>
@@ -1498,6 +1512,27 @@ One thing all that training drills in. A paper getting published does not mean e
     document.querySelectorAll('[data-enso]').forEach(b => b.addEventListener('click', () => renderEnso(b.dataset.enso)));
     renderEnso('nino');
   }
+
+  /* ---------- Flood map (NOAA Sea Level Rise, live tiles) ---------- */
+  (function () {
+    const elMap = document.getElementById('floodmap');
+    if (!elMap || typeof L === 'undefined') return;
+    const map = L.map('floodmap', { scrollWheelZoom: false }).setView([35.345, -120.83], 13);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 18, attribution: '&copy; OpenStreetMap, &copy; CARTO'
+    }).addTo(map);
+    let flood = null;
+    function setFt(ft) {
+      if (flood) { map.removeLayer(flood); }
+      flood = L.tileLayer('https://coast.noaa.gov/arcgis/rest/services/dc_slr/slr_' + ft + 'ft/MapServer/tile/{z}/{y}/{x}', {
+        opacity: 0.55, maxNativeZoom: 16, maxZoom: 18, attribution: 'Flooding: NOAA Office for Coastal Management'
+      }).addTo(map);
+      document.querySelectorAll('#fllev [data-ft]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ft === String(ft))));
+    }
+    document.querySelectorAll('#fllev [data-ft]').forEach(b => b.addEventListener('click', () => setFt(b.dataset.ft)));
+    setFt('1');
+    setTimeout(() => map.invalidateSize(), 200);
+  })();
 
   /* ---------- Draw + redraw on resize ---------- */
   drawCharts();
