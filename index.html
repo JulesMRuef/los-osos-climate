@@ -1,0 +1,1707 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Los Osos Climate Guide</title>
+<meta name="description" content="A plain-language guide to the published science on climate change in Los Osos and Morro Bay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- system fonts; no web fonts -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+/* Layout concept: a field guide on fog-paper. Hero skyline of the Rock and the Morros under drifting fog, then one chapter per question, each with a short answer, graded findings, a figure, and an honest "still unknown" box. */
+:root {
+  --fog: #ffffff;
+  --paper: #ffffff;
+  --sand: #fafafa;
+  --ink: #1a1a1a;
+  --ink-soft: #5c5c5c;
+  --line: #e4e4e4;
+  --line-strong: #c9c9c9;
+  --rule: #d8d8d8;
+  --tide: #1f5f70;
+  --eelgrass: #1f5f70;
+  --pickleweed: #8a8a8a;
+  --ochre: #6b6b6b;
+  --water: #8bb5be;
+  --ridge-far: #ececec;
+  --ridge-near: #d7d7d7;
+  --rock: #bcbcbc;
+  --bay: #e4e4e4;
+  --veil: #ffffff;
+  --elnino: #b06a3c;
+  --font-display: "Spectral", Georgia, "Times New Roman", serif;
+  --font-body: "Spectral", Georgia, "Times New Roman", serif;
+  --font-mono: "Spectral", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fog: #141518; --paper: #1b1d21; --sand: #202228; --ink: #ededed; --ink-soft: #a2a6ac;
+    --line: #2c2f35; --line-strong: #474b53; --rule: #353942; --tide: #6fb2c3; --eelgrass: #6fb2c3;
+    --pickleweed: #9aa0a8; --ochre: #9aa0a8; --water: #4a777f;
+    --ridge-far: #23262e; --ridge-near: #30343e; --rock: #3d434e; --bay: #272b33; --veil: #c9d1dc; --elnino: #cf8a5a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fog: #141518; --paper: #1b1d21; --sand: #202228; --ink: #ededed; --ink-soft: #a2a6ac;
+  --line: #2c2f35; --line-strong: #474b53; --rule: #353942; --tide: #6fb2c3; --eelgrass: #6fb2c3;
+  --pickleweed: #9aa0a8; --ochre: #9aa0a8; --water: #4a777f;
+  --ridge-far: #23262e; --ridge-near: #30343e; --rock: #3d434e; --bay: #272b33; --veil: #c9d1dc; --elnino: #cf8a5a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--fog);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 560px) { body { font-size: 16px; } }
+
+a { color: var(--tide); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--tide); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 20px; }
+.measure { max-width: 68ch; }
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Hero */
+.hero { padding-block: 56px 0; }
+.hero-text { display: grid; gap: 20px; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5.6vw, 4.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  max-width: 17ch;
+}
+.lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 60ch; }
+.meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); }
+.skyline { display: block; width: 100%; height: auto; margin-top: 28px; }
+.skyline .far { fill: var(--ridge-far); }
+.skyline .near { fill: var(--ridge-near); }
+.skyline .rock { fill: var(--rock); }
+.skyline .bay { fill: var(--bay); }
+.skyline .glint { stroke: var(--veil); stroke-width: 1.2; opacity: 0.55; }
+.skyline .fog { fill: var(--veil); }
+.fog-a { animation: drift 46s ease-in-out infinite alternate; opacity: 0.55; }
+.fog-b { animation: drift 64s ease-in-out infinite alternate-reverse; opacity: 0.4; }
+@keyframes drift { from { transform: translateX(-50px); } to { transform: translateX(60px); } }
+@media (prefers-reduced-motion: reduce) { .fog-a, .fog-b { animation: none; } }
+
+/* Legend */
+.legend {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: 22px;
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 16px 28px;
+  align-items: start;
+}
+.legend h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
+.legend ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.legend li { display: grid; gap: 4px; font-size: 0.92rem; color: var(--ink-soft); }
+@media (max-width: 900px) {
+  .legend { grid-template-columns: 1fr; }
+  .legend ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) { .legend ul { grid-template-columns: 1fr; } }
+
+.conf {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+.conf svg { width: 15px; height: 15px; flex: none; }
+.c-measured, .c-well, .c-partial, .c-unknown { color: var(--ink-soft); }
+
+/* Nav */
+.chapnav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+  background: color-mix(in srgb, var(--fog) 92%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.chapnav ul {
+  list-style: none; margin: 0 auto; padding: 0 20px; max-width: 1080px;
+  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+}
+.chapnav ul::-webkit-scrollbar { display: none; }
+.chapnav a {
+  display: block; padding: 13px 10px; white-space: nowrap;
+  font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); text-decoration: none;
+}
+.chapnav a:hover { color: var(--ink); }
+
+/* Questions */
+.questions { padding-block: 56px 24px; }
+.section-head { display: grid; gap: 8px; margin-bottom: 24px; }
+.section-head h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+.qgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .qgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .qgrid { grid-template-columns: 1fr; } }
+.qcard {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 10px;
+  padding: 18px; border-radius: 6px; background: var(--paper);
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  transition: border-color .2s, transform .2s;
+}
+.qcard:hover { border-color: var(--tide); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .qcard, .qcard:hover { transition: none; transform: none; } }
+.qcard h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.18rem; line-height: 1.25; }
+.qcard p { font-size: 0.93rem; color: var(--ink-soft); line-height: 1.5; }
+
+/* Chapters */
+.chapter { padding-block: 72px; border-top: 1px solid var(--line); }
+.chapter:first-of-type { border-top: 0; }
+.chap-head { display: grid; gap: 10px; margin-bottom: 28px; }
+.chap-head h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.08; }
+.answer { display: grid; gap: 8px; margin-bottom: 36px; max-width: 46rem; }
+.answer p { font-family: var(--font-display); font-size: clamp(1.18rem, 2.4vw, 1.45rem); line-height: 1.45; }
+.label {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--tide); font-weight: 500;
+}
+.chap-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 40px; align-items: start; }
+.chap-body.solo { grid-template-columns: minmax(0, 1fr); max-width: 48rem; }
+@media (max-width: 900px) { .chap-body { grid-template-columns: minmax(0, 1fr); } }
+.col { display: grid; gap: 28px; min-width: 0; }
+.col h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
+
+.findings { list-style: none; margin: 0; padding: 0; }
+.findings li {
+  display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 14px;
+  padding-block: 14px; border-top: 1px dotted var(--line-strong); align-items: start;
+}
+.findings li:first-child { border-top: 0; padding-top: 0; }
+.findings .conf { padding-top: 4px; }
+@media (max-width: 560px) { .findings li { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
+.ref {
+  font-family: var(--font-mono); font-size: 0.68em; vertical-align: super; line-height: 0;
+  text-decoration: none; padding-inline: 1px; color: var(--tide);
+}
+.ref:hover { text-decoration: underline; }
+
+.fig {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+  padding: 20px; display: grid; gap: 14px; min-width: 0;
+}
+.fig h3 { font-family: var(--font-body); font-weight: 700; font-size: 1rem; }
+.fig .sub { font-size: 0.88rem; color: var(--ink-soft); }
+.fig figcaption, .fig .cap { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.5; }
+.fig svg.chart { width: 100%; display: block; overflow: visible; }
+
+.unknown {
+  border: 1.5px dashed var(--line-strong); border-radius: 6px; padding: 18px 20px;
+  display: grid; gap: 10px;
+}
+.unknown .conf { color: var(--pickleweed); }
+.unknown ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 0.95rem; }
+
+.note { font-size: 0.92rem; color: var(--ink-soft); border-left: 3px solid var(--water); padding: 4px 0 4px 14px; }
+.back { font-size: 0.86rem; font-weight: 600; }
+
+/* Charts */
+.chart text { font-family: var(--font-mono); font-size: 12px; fill: var(--ink-soft); }
+.chart text.val { fill: var(--ink); font-weight: 500; }
+.chart text.rowlab { fill: var(--ink); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .axis { stroke: var(--line-strong); stroke-width: 1; }
+.chart .goal { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.bar-eelgrass { fill: var(--tide); }
+.bar-brant { fill: var(--tide); }
+.bar-monarch { fill: var(--tide); }
+.bar-water { fill: var(--tide); }
+.bar-salt { fill: var(--tide); }
+
+/* Sea level explorer */
+.slr { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; align-items: start; }
+@media (max-width: 480px) { .slr { grid-template-columns: 150px minmax(0, 1fr); gap: 14px; } }
+.staff { width: 100%; height: auto; display: block; }
+.staff .board { fill: var(--paper); stroke: var(--line-strong); }
+.staff .tick { stroke: var(--ink); stroke-width: 1; }
+.staff .num { font-family: var(--font-mono); font-size: 13px; fill: var(--ink); }
+.staff .water { fill: var(--water); opacity: 0.8; transition: transform .7s cubic-bezier(.3,.7,.3,1); }
+.staff .surface { stroke: var(--tide); stroke-width: 2; transition: transform .7s cubic-bezier(.3,.7,.3,1); }
+.staff .band { fill: var(--ochre); opacity: 0.85; }
+.staff .bandlab { font-family: var(--font-mono); font-size: 11px; fill: var(--ochre); }
+.staff .mark { stroke: var(--ink-soft); stroke-width: 1.5; }
+@media (prefers-reduced-motion: reduce) { .staff .water, .staff .surface { transition: none; } }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button {
+  font: inherit; font-size: 0.86rem; font-weight: 600; border: 0; background: transparent; color: var(--ink-soft);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.sclist { display: grid; gap: 6px; }
+.sc {
+  font: inherit; text-align: left; cursor: pointer; color: var(--ink);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline;
+  padding: 8px 10px; border-radius: 5px; border: 1px solid var(--line); background: transparent;
+}
+.sc .nm { font-size: 0.9rem; font-weight: 600; }
+.sc .v { font-family: var(--font-mono); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.sc .likely { font-family: var(--font-mono); font-size: 0.68rem; color: var(--ochre); letter-spacing: 0.04em; text-transform: uppercase; grid-column: 1 / -1; }
+.sc[aria-pressed="true"] { border-color: var(--tide); background: color-mix(in srgb, var(--tide) 10%, transparent); }
+.readout { display: grid; gap: 4px; }
+.readout .big { font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
+.readout .small { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-soft); }
+.slr-desc { font-size: 0.92rem; }
+
+/* Heat dots */
+.heatrows { display: grid; gap: 18px; }
+.heatrow { display: grid; gap: 6px; }
+.heatrow .top { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
+.heatrow .n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; min-height: 12px; }
+.dot { width: 11px; height: 11px; border-radius: 2px; background: var(--line-strong); }
+.dot.add { background: var(--tide); }
+.keyrow { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; color: var(--ink-soft); }
+.keyrow span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Fog steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 14px; font-size: 0.92rem; display: grid; gap: 6px; align-content: start; }
+.steps li::before { content: counter(s); font-family: var(--font-display); font-size: 1.5rem; color: var(--tide); line-height: 1; }
+@media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 440px) { .steps { grid-template-columns: 1fr; } }
+
+.gw-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 560px) { .gw-charts { grid-template-columns: 1fr; } }
+.gw-charts h4 { margin: 0 0 6px; font-size: 0.9rem; }
+
+/* Involved + about */
+.involve { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 900px) { .involve { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .involve { grid-template-columns: 1fr; } }
+.involve li { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: grid; gap: 6px; align-content: start; font-size: 0.93rem; }
+.involve strong { font-size: 1rem; }
+
+/* El Niño panel */
+.nowcard {
+  border: 1px solid color-mix(in srgb, var(--elnino) 42%, var(--line));
+  border-left: 4px solid var(--elnino);
+  background: color-mix(in srgb, var(--elnino) 9%, var(--paper));
+  border-radius: 8px; padding: 20px 22px; display: grid; gap: 12px; margin-bottom: 40px;
+}
+.nowcard .asof { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--elnino); display: flex; align-items: center; }
+.nowcard h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; }
+.nowcard ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 7px; font-size: 0.96rem; }
+.pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--elnino); margin-right: 8px; flex: none; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+.enso-schem { width: 100%; height: auto; display: block; }
+.enso-sky { fill: color-mix(in srgb, var(--water) 20%, var(--paper)); }
+.enso-deep { fill: color-mix(in srgb, var(--tide) 24%, var(--paper)); }
+.enso-lab { font-family: var(--font-mono); font-size: 11px; fill: var(--ink-soft); }
+.enso-temp { font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
+.effects { display: grid; }
+.effects div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 10px; padding-block: 8px; border-top: 1px dotted var(--line); font-size: 0.9rem; }
+.effects div:first-child { border-top: 0; }
+.effects .k { color: var(--ink-soft); }
+@media (max-width: 560px) { .effects div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Sources */
+.sources h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.2rem; margin-top: 28px; margin-bottom: 8px; }
+.sources ol { margin: 0; padding-left: 2.6rem; display: grid; gap: 8px; font-size: 0.88rem; }
+.sources li { padding-left: 4px; overflow-wrap: anywhere; }
+.sources li::marker { font-family: var(--font-mono); color: var(--ink-soft); font-size: 0.8rem; }
+.sources li:target { background: color-mix(in srgb, var(--water) 35%, transparent); border-radius: 4px; }
+.kind {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1px solid var(--line-strong); border-radius: 3px; padding: 0 5px; margin-left: 6px; color: var(--ink-soft); white-space: nowrap;
+}
+footer { padding-block: 48px 64px; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--ink-soft); }
+
+/* ===================================================================
+   Field-guide redesign (presentation only; content and JS unchanged).
+   Fraunces display + Spectral text, hairline rules in place of cards,
+   a numbered index, drop-cap leads, certainty drawn as a quiet key.
+   =================================================================== */
+html { font-optical-sizing: auto; scroll-padding-top: 58px; }
+body { font-size: 18px; line-height: 1.62; }
+@media (max-width: 560px) { body { font-size: 16.5px; } }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; letter-spacing: 0; }
+
+.tag, .label {
+  font-family: var(--font-body); font-weight: 500; font-size: 0.86rem;
+  text-transform: none; font-variant: small-caps; letter-spacing: 0.07em; color: var(--ink-soft);
+}
+.label { color: var(--tide); }
+
+.hero { padding-block: 76px 0; }
+.hero-text { gap: 18px; border-bottom: 1px solid var(--rule); padding-bottom: 30px; }
+.hero h1 { font-weight: 500; font-size: clamp(2.4rem, 6vw, 4.3rem); line-height: 1.02; letter-spacing: -0.012em; max-width: 18ch; }
+.lede { font-family: var(--font-body); font-size: 1.22rem; line-height: 1.5; color: var(--ink); max-width: 58ch; }
+.meta { font-family: var(--font-body); font-style: italic; font-size: 0.95rem; color: var(--ink-soft); letter-spacing: 0; text-transform: none; }
+.skyline { margin-top: 0; }
+
+.chapnav { background: var(--fog); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid var(--rule); }
+.chapnav a { font-family: var(--font-body); font-variant: small-caps; letter-spacing: 0.05em; font-weight: 500; font-size: 0.92rem; color: var(--ink-soft); padding: 11px 12px; }
+.chapnav a:hover { color: var(--tide); }
+
+.legend { border-color: var(--rule); padding-block: 26px; }
+.legend h2 { font-size: 1.3rem; }
+.legend li { font-family: var(--font-body); color: var(--ink-soft); }
+.conf { font-family: var(--font-body); font-variant: small-caps; text-transform: none; letter-spacing: 0.03em; font-weight: 600; font-size: 0.86rem; gap: 7px; }
+.conf svg { width: 14px; height: 14px; }
+
+.questions { padding-block: 60px 20px; }
+.section-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+.qgrid { grid-template-columns: 1fr 1fr; gap: 0 48px; counter-reset: q; }
+@media (max-width: 620px) { .qgrid { grid-template-columns: 1fr; gap: 0; } }
+.qcard { counter-increment: q; display: block; position: relative; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 20px 0 20px 2.6rem; transition: none; }
+.qcard::before { content: counter(q, decimal-leading-zero); position: absolute; left: 0; top: 21px; font-family: var(--font-display); font-weight: 500; font-size: 1rem; color: var(--tide); font-variant-numeric: tabular-nums; }
+.qcard:hover { transform: none; border-color: var(--line); }
+.qcard h3 { font-weight: 500; font-size: 1.2rem; line-height: 1.2; margin-bottom: 6px; }
+.qcard:hover h3 { color: var(--tide); }
+.qcard p { font-family: var(--font-body); color: var(--ink-soft); font-size: 0.96rem; line-height: 1.5; margin-bottom: 10px; }
+
+.chapter { padding-block: 64px; border-color: var(--rule); }
+.chap-head { gap: 8px; margin-bottom: 26px; }
+.chap-head h2 { font-size: clamp(2.1rem, 4.8vw, 3.1rem); line-height: 1.04; }
+.answer { margin-bottom: 34px; }
+.answer p { font-family: var(--font-body); font-size: clamp(1.2rem, 2.3vw, 1.4rem); line-height: 1.46; color: var(--ink); }
+.answer > p::first-letter { font-family: var(--font-display); font-weight: 500; font-size: 3.2em; line-height: 0.76; float: left; margin: 0.06em 0.1em 0 0; color: var(--tide); }
+.col h3 { font-size: 1.3rem; font-weight: 500; }
+
+.findings li { border-top: 1px solid var(--line); }
+.findings li p { font-family: var(--font-body); font-size: 1rem; line-height: 1.55; }
+.ref { font-family: var(--font-body); color: var(--tide); }
+
+.fig { background: color-mix(in srgb, var(--paper) 72%, var(--fog)); border: 0; border-top: 1.5px solid var(--ink); border-radius: 0; padding: 18px 0 2px; gap: 14px; }
+.fig h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.08rem; }
+.fig .sub { font-family: var(--font-body); font-style: italic; color: var(--ink-soft); }
+.fig figcaption, .fig .cap { font-family: var(--font-body); font-style: italic; }
+
+.unknown { border: 0; border-top: 1px solid var(--line); border-left: 2px solid var(--pickleweed); border-radius: 0; background: none; padding: 14px 0 2px 16px; gap: 9px; }
+.unknown ul { font-family: var(--font-body); }
+.note { border-left-color: var(--water); font-family: var(--font-body); font-style: italic; }
+
+.seg { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0; gap: 2px; }
+.seg button { font-family: var(--font-body); font-variant: small-caps; letter-spacing: 0.04em; font-weight: 600; font-size: 0.92rem; color: var(--ink-soft); padding: 7px 14px 9px; border-radius: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.seg button[aria-pressed="true"] { background: none; color: var(--ink); border-bottom-color: var(--tide); }
+
+.sc { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 9px 0 9px 12px; }
+.sc[aria-pressed="true"] { border-left: 2px solid var(--tide); background: none; }
+.sc .nm { font-family: var(--font-body); }
+.sc .v { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.sc .likely { font-family: var(--font-body); font-variant: small-caps; text-transform: none; letter-spacing: 0.03em; color: var(--ochre); }
+.readout .big { color: var(--tide); }
+.readout .small { font-family: var(--font-body); font-style: italic; }
+.slr-desc { font-family: var(--font-body); }
+
+.heatrow .top { font-family: var(--font-body); }
+.heatrow .n { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+.keyrow { font-family: var(--font-body); }
+
+.steps li { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 12px 0 2px; font-family: var(--font-body); }
+.steps li::before { color: var(--tide); }
+.gw-charts h4 { font-family: var(--font-body); font-variant: small-caps; letter-spacing: 0.03em; font-size: 0.92rem; color: var(--ink-soft); }
+
+.involve li { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 0 2px; font-family: var(--font-body); }
+.involve strong { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; }
+
+.nowcard { background: color-mix(in srgb, var(--elnino) 8%, var(--paper)); border: 0; border-left: 3px solid var(--elnino); border-radius: 0; }
+.nowcard .asof { font-family: var(--font-body); font-variant: small-caps; text-transform: none; letter-spacing: 0.05em; color: var(--elnino); font-weight: 600; }
+.nowcard h3 { font-family: var(--font-display); font-weight: 500; }
+.nowcard ul { font-family: var(--font-body); }
+
+.chart text, .staff .num, .enso-lab, .enso-temp { font-family: var(--font-body); }
+.chart text.val { font-variant-numeric: tabular-nums; }
+
+.sources h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; }
+.sources ol, .sources li { font-family: var(--font-body); }
+.sources li::marker { font-family: var(--font-body); }
+.kind { font-family: var(--font-body); font-variant: small-caps; text-transform: none; letter-spacing: 0.03em; border-color: var(--line-strong); }
+
+footer { border-color: var(--rule); }
+footer, footer p { font-family: var(--font-body); }
+
+/* ===================== Plain pass (appended last; wins) =====================
+   One system typeface, white page, black text, hairline rules. No drop caps,
+   no small caps, no skyline. Certainty shown as plain words. Light only. */
+:root, :root:not([data-theme=light]), :root[data-theme=dark] {
+  color-scheme: light;
+  --fog:#ffffff; --paper:#ffffff; --sand:#ffffff; --ink:#141414; --ink-soft:#565656;
+  --line:#dcdcdc; --line-strong:#bbbbbb; --rule:#dcdcdc;
+  --tide:#15509e; --eelgrass:#15509e; --pickleweed:#565656; --ochre:#565656;
+  --water:#a9c6cd; --ridge-far:#eeeeee; --ridge-near:#e0e0e0; --rock:#d0d0d0; --bay:#eaeaea; --veil:#ffffff; --elnino:#8a4a24;
+  --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+body { background:#ffffff; color:#141414; font-size:17px; line-height:1.6; }
+@media (max-width:560px){ body{ font-size:16px; } }
+h1,h2,h3,h4 { font-weight:700; letter-spacing:0; }
+.hero h1 { font-size:1.95rem; line-height:1.25; max-width:34ch; font-weight:700; letter-spacing:0; }
+.chap-head h2 { font-size:1.55rem; line-height:1.3; font-weight:700; }
+.section-head h2, .legend h2 { font-size:1.25rem; font-weight:700; }
+.col h3, .qcard h3, .fig h3, .sources h3, .nowcard h3 { font-size:1.12rem; font-weight:700; }
+.readout .big { font-size:2.1rem; font-weight:700; color:#141414; }
+.tag,.label,.meta,.conf,.chapnav a,.kind,.sc .likely,.gw-charts h4,.nowcard .asof,.seg button,.fig .sub,.fig figcaption,.fig .cap,.note,.readout .small,.involve strong {
+  font-variant:normal; text-transform:none; font-style:normal; letter-spacing:0;
+}
+.tag,.label { color:#565656; font-size:0.9rem; font-weight:600; }
+.meta { color:#565656; }
+.involve strong { font-weight:700; font-size:1rem; }
+.skyline { display:none; }
+.hero { padding-block:28px 0; }
+.hero-text { border-bottom:1px solid #dcdcdc; padding-bottom:20px; gap:14px; }
+.lede { color:#141414; font-size:1.1rem; }
+.answer > p::first-letter { float:none; font-size:inherit; line-height:inherit; margin:0; color:inherit; font-weight:inherit; }
+.answer p { font-size:1.12rem; line-height:1.5; color:#141414; }
+.chapnav { background:#ffffff; border-bottom:1px solid #dcdcdc; }
+.chapnav a { font-weight:600; font-size:0.9rem; color:#565656; }
+.chapnav a:hover { color:#15509e; }
+a { color:#15509e; }
+.ref { color:#15509e; }
+.conf { font-weight:700; font-size:0.78rem; color:#565656; gap:5px; }
+.conf svg { display:none; }
+.c-measured,.c-well,.c-partial,.c-unknown,.unknown .conf { color:#565656; }
+.qcard { border-top:1px solid #dcdcdc; padding:16px 0; }
+.qcard:hover h3 { color:#15509e; }
+.fig { background:#ffffff; border:1px solid #dcdcdc; border-radius:0; padding:16px; }
+.fig .sub { color:#565656; }
+.unknown { border:0; border-top:1px solid #dcdcdc; border-left:2px solid #bbbbbb; border-radius:0; background:none; padding:14px 0 2px 14px; }
+.note { border-left:3px solid #a9c6cd; }
+.steps li { border-top:1px solid #dcdcdc; }
+.steps li::before { color:#141414; }
+.involve li { border-top:1px solid #dcdcdc; }
+.seg button[aria-pressed=true] { color:#141414; border-bottom-color:#15509e; }
+.sc[aria-pressed=true] { border-left:2px solid #15509e; }
+.sc .likely { color:#565656; }
+.nowcard { background:#ffffff; border:1px solid #dcdcdc; border-left:3px solid #8a4a24; border-radius:0; }
+.nowcard .asof { color:#565656; font-weight:700; }
+.pulse { background:#8a4a24; }
+.bar-eelgrass,.bar-brant,.bar-monarch,.bar-water,.bar-salt { fill:#15509e; }
+.dot.add { background:#15509e; }
+.staff .band,.staff .bandlab { fill:#8a8a8a; }
+#floodmap { height: 380px; width: 100%; border: 1px solid #dcdcdc; background: #eef1f2; }
+.leaflet-container { font-family: inherit; }
+.fllev { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+.fllev button { font: inherit; font-size: 0.86rem; font-weight: 600; border: 0; background: transparent; color: #565656; padding: 7px 12px 9px; border-bottom: 2px solid transparent; cursor: pointer; }
+.fllev button[aria-pressed=true] { color: #141414; border-bottom-color: #15509e; }
+
+    /* Stacking / superposition */
+    .stack-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack-chips button { font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-soft); border-radius: 999px; padding: 6px 13px; display: inline-flex; align-items: center; gap: 7px; line-height: 1.2; }
+    .stack-chips button .ft { font-weight: 700; }
+    .stack-chips button[aria-pressed=true] { border-color: var(--tide); color: var(--ink); background: color-mix(in srgb, var(--tide) 8%, var(--paper)); }
+    .stack-chips button[aria-pressed=true] .ft { color: var(--tide); }
+    .stack-read { font-size: 1.05rem; line-height: 1.55; }
+    .stack-read .tot { font-weight: 700; }
+    .stack-read .over { color: #b4351f; font-weight: 700; }
+    .supwave { width: 100%; height: auto; display: block; }
+    .supwave text { font-family: inherit; font-size: 12px; fill: var(--ink-soft); }
+    .supwave text.flood { fill: #b4351f; font-weight: 600; }
+    .supwave .water { fill: color-mix(in srgb, var(--tide) 15%, var(--paper)); }
+    .supwave .floodarea { fill: color-mix(in srgb, #b4351f 30%, transparent); }
+    .supwave .wave { fill: none; stroke: var(--tide); stroke-width: 2; }
+    .supwave .gridln { stroke: var(--line); stroke-width: 1; }
+    .supwave .hiline { stroke: var(--tide); stroke-width: 1.3; stroke-dasharray: 2 3; }
+    .supwave .floodline { stroke: #b4351f; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    #stackmap { height: 360px; width: 100%; border: 1px solid var(--line); background: #eef1f2; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-measured" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="currentColor" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-well" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8 L8 1.5 A6.5 6.5 0 1 1 1.5 8 Z" fill="currentColor"/></symbol>
+  <symbol id="i-partial" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="currentColor"/></symbol>
+  <symbol id="i-unknown" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.4 2"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap hero-text">
+    <h1>What climate change means for Los Osos and Morro Bay</h1>
+    <p class="lede"> I grew up in Los Osos and I have watched this place change for 28 years. After Morro Bay High School, I got my BA in earth science at UC Berkeley and my MS in geology at CU Boulder, where I am now a PhD student. On my most recent trip home it hit me how little of what we actually know about our coast has reached the people who live here, at least in a form you can use.</p>
+    <p class="lede">Most folks I talk to around town are asking the same thing. What is a warming world going to do to the bay, the fog, and the birds? So I went through the research and wrote down what it actually says, and where it still comes up short.</p>
+    <p class="lede">I am not an oceanographer or a climatologist. Honestly, I study ice, glaciers and rock glaciers in high, cold places about as far from the California coast as you can get. What I am good at, after all that school, is reading research and condensing it down.</p>
+    <p class="lede">One thing all that training drills in. A paper getting published does not mean everyone agrees, or that the question is closed. Science does not move in a straight line. Findings get revised, argued over, and sometimes overturned. So where the science here is still unsettled, I say so. Every claim links back to the study or the local record it came from, so you can follow it yourself.</p>
+    <p class="meta">Updated December 2026</p>
+  </div>
+  <svg class="skyline" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Silhouette of Morro Rock, the sandspit, and the chain of volcanic peaks behind the bay, with fog drifting across">
+    <path class="far" d="M0 150 C150 120 300 132 420 118 S700 104 860 114 S1100 98 1200 112 L1200 250 L0 250 Z"/>
+    <g class="fog fog-b"><ellipse cx="380" cy="150" rx="420" ry="20"/><ellipse cx="1000" cy="142" rx="360" ry="16"/></g>
+    <path class="near" d="M540 214 C590 190 636 160 690 156 C730 153 752 182 780 188 C800 168 820 138 846 136 C870 134 882 158 905 168 C932 146 965 92 1000 89 C1030 87 1052 138 1082 162 C1112 174 1150 178 1200 182 L1200 250 L540 250 Z"/>
+    <path class="rock" d="M206 216 C210 172 230 128 262 120 C292 113 318 138 328 174 C333 194 335 208 336 216 Z"/>
+    <path class="near" d="M332 213 C380 205 430 207 480 203 C520 200 560 206 600 208 L600 222 L332 222 Z"/>
+    <g class="fog fog-a"><ellipse cx="220" cy="196" rx="300" ry="13"/><ellipse cx="760" cy="188" rx="420" ry="15"/></g>
+    <rect class="bay" x="0" y="214" width="1200" height="36"/>
+    <line class="glint" x1="80" y1="228" x2="190" y2="228"/><line class="glint" x1="420" y1="236" x2="560" y2="236"/><line class="glint" x1="760" y1="226" x2="840" y2="226"/><line class="glint" x1="980" y1="240" x2="1130" y2="240"/>
+  </svg>
+</header>
+
+<nav class="chapnav" aria-label="Chapters">
+  <ul>
+    <li><a href="#questions">Questions</a></li>
+    <li><a href="#shoreline">Shoreline</a></li>
+    <li><a href="#bay">The bay</a></li>
+    <li><a href="#wildlife">Wildlife</a></li>
+    <li><a href="#fog">Fog and heat</a></li>
+    <li><a href="#rain">Rain and fire</a></li>
+    <li><a href="#ocean">Ocean</a></li>
+    <li><a href="#groundwater">Groundwater</a></li>
+    <li><a href="#elnino">El Niño</a></li>
+    <li><a href="#stacking">When it stacks</a></li>
+    <li><a href="#involved">Get involved</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="wrap">
+    <section class="legend" aria-labelledby="legend-h">
+      <h2 id="legend-h">How sure are scientists?</h2>
+      <ul>
+        <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span>Scientists observed it in real data.</li>
+        <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span>Many studies or models agree.</li>
+        <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span>A few studies point this way, or models disagree.</li>
+        <li><span class="conf c-unknown"><svg><use href="#i-unknown"/></svg>Not yet known</span>Too little data or research to say.</li>
+      </ul>
+    </section>
+
+    <section class="questions" id="questions" aria-labelledby="q-h">
+      <div class="section-head">
+        <p class="tag">Start here</p>
+        <h2 id="q-h">Pick a question</h2>
+      </div>
+      <div class="qgrid">
+        <a class="qcard" href="#elnino">
+          <h3>Is El Niño coming?</h3>
+          <p>Yes, it is already here. A very strong El Niño is peaking this winter, among the strongest on record. Here it means higher seas and bigger waves more than a guaranteed wet winter.</p>
+          <span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span>
+        </a>
+        <a class="qcard" href="#shoreline">
+          <h3>Will the bay flood my street?</h3>
+          <p>Low ground around the back bay floods first. With about 1.6 feet of sea level rise, spring high tides reach Sweet Springs, Cuesta Inlet, and the Baywood shoreline even without a storm.</p>
+          <span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span>
+        </a>
+        <a class="qcard" href="#bay">
+          <h3>Is the eelgrass back for good?</h3>
+          <p>It crashed by more than 90 percent, then rebounded to a record extent by 2023. Nobody has pinned down why on either end.</p>
+          <span class="conf c-unknown"><svg><use href="#i-unknown"/></svg>Not yet known</span>
+        </a>
+        <a class="qcard" href="#wildlife">
+          <h3>Where did the brant go?</h3>
+          <p>Many of these sea geese now spend the winter in Alaska. Morro Bay counts fell from thousands to a few hundred and are slowly climbing.</p>
+          <span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span>
+        </a>
+        <a class="qcard" href="#fog">
+          <h3>Is the fog going away?</h3>
+          <p>Summer fog declined on parts of the California coast last century. Nobody knows yet what comes next.</p>
+          <span class="conf c-unknown"><svg><use href="#i-unknown"/></svg>Not yet known</span>
+        </a>
+        <a class="qcard" href="#fog">
+          <h3>Will it get hotter here?</h3>
+          <p>Yes, but less than inland. The ocean buffers the coast. Extreme heat days still become more common.</p>
+          <span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span>
+        </a>
+        <a class="qcard" href="#rain">
+          <h3>More storms or more drought?</h3>
+          <p>Both. Wet extremes become more common, and sudden swings between dry and wet years happen more often.</p>
+          <span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span>
+        </a>
+        <a class="qcard" href="#ocean">
+          <h3>What is happening in the ocean?</h3>
+          <p>It is warmer and more acidic, with more frequent marine heatwaves. Upwelling makes this stretch of coast unusual.</p>
+          <span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span>
+        </a>
+        <a class="qcard" href="#groundwater">
+          <h3>Is seawater getting into our wells?</h3>
+          <p>Seawater has crept into the deep aquifer for decades because of pumping. The basin's older model held sea level fixed.</p>
+          <span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- SHORELINE -->
+  <section class="chapter" id="shoreline" aria-labelledby="h-shore">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">NOAA tide gauge 9412110 · Port San Luis</p>
+        <h2 id="h-shore">The shoreline and sea level</h2>
+      </div>
+      <div class="answer">
+        <span class="label">The short answer</span>
+        <p>The sea here rises slowly now and will rise faster. By 2100 the state's likely range at Port San Luis is 1.2 to 2.8 feet above the year-2000 level. The low ground around the back bay floods first.</p>
+      </div>
+      <div class="chap-body">
+        <div class="col">
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The Port San Luis tide gauge holds the closest long record to Morro Bay. It shows sea level rising about 1 millimeter per year since 1945. That adds up to about 3 inches over 80 years.<a class="ref" href="#r1">1</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>From 2011 to 2016, every Central Coast tide gauge showed sea level rising faster. Natural Pacific climate swings and the 2015 El Niño caused at least part of that. The report says nobody knows how long the faster rise will last.<a class="ref" href="#r2">2</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>The state's 2024 guidance names the Intermediate scenario as the most likely path through 2050. At Port San Luis that means about 0.6 feet of rise.<a class="ref" href="#r3">3</a><a class="ref" href="#r4">4</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>After 2050 the range widens. It depends on how much more the world warms and how fast the ice sheets of Antarctica and Greenland lose ice.<a class="ref" href="#r3">3</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>USGS flood models show what 50 centimeters (about 1.6 feet) of rise does here during normal spring high tides with no storm. Water reaches Sweet Springs Preserve, Cuesta Inlet, Grassy Island, Morro Strand State Beach, and the Baywood and Los Osos shoreline. Add a 20-year storm and lower Los Osos and Chorro creeks flood, along with Los Osos Creek farmland and the edges and north end of the sandspit.<a class="ref" href="#r5">5</a><a class="ref" href="#r6">6</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The January 2023 storms flooded South Bay Boulevard, State Park Road, Highway 1, Quintana Road, and Canet Road. For a time Los Osos was cut off by road.<a class="ref" href="#r7">7</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Under a high sea level projection, parts of South Bay Boulevard and State Park Road near Windy Cove could flood with daily tides by 2060.<a class="ref" href="#r7">7</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>Some older local reports used an extreme scenario called H++, about 10 feet by 2100. The state retired it in 2024 as unrealistic for the coming decades.<a class="ref" href="#r3">3</a></p></li>
+          </ul>
+          <p class="note">This guide is not a flood map for your address. The county and FEMA set official flood zones. The USGS models are for planning and are not meant for regulatory use.<a class="ref" href="#r5">5</a></p>
+        </div>
+        <div class="col">
+          <figure class="fig" style="margin:0">
+            <h3>Sea level rise at Port San Luis</h3>
+            <p class="sub">Pick a year and a scenario from the state's 2024 guidance.</p>
+            <div class="seg" role="group" aria-label="Year">
+              <button type="button" id="yr-2050" data-year="2050" aria-pressed="false">2050</button>
+              <button type="button" id="yr-2100" data-year="2100" aria-pressed="true">2100</button>
+            </div>
+            <div class="slr">
+              <svg class="staff" id="staff" viewBox="0 0 200 400" role="img" aria-label="Tide staff showing projected sea level in feet"></svg>
+              <div style="display:grid;gap:14px;min-width:0">
+                <div class="readout" aria-live="polite">
+                  <span class="big" id="slr-big">2.8 ft</span>
+                  <span class="small" id="slr-small">about 34 inches</span>
+                </div>
+                <div class="sclist" id="sclist"></div>
+              </div>
+            </div>
+            <p class="slr-desc" id="slr-desc"></p>
+            <figcaption>Feet above average sea level in the year 2000, at the Port San Luis tide gauge. The values include local land motion. The shaded bar marks the state's likely range for 2100.<a class="ref" href="#r3">3</a><a class="ref" href="#r4">4</a></figcaption>
+          </figure>
+          <figure class="fig" style="margin:0">
+            <h3>Flood map</h3>
+            <p class="sub">Land below the high-tide line as seas rise. Pick an amount, then pan and zoom.</p>
+            <div class="fllev" id="fllev" role="group" aria-label="Sea level rise amount">
+              <button type="button" data-ft="1" aria-pressed="true">1 ft</button>
+              <button type="button" data-ft="2" aria-pressed="false">2 ft</button>
+              <button type="button" data-ft="3" aria-pressed="false">3 ft</button>
+              <button type="button" data-ft="6" aria-pressed="false">6 ft</button>
+            </div>
+            <div id="floodmap"></div>
+            <figcaption>Blue shows land that falls below the high-tide line after sea level rises by the chosen amount. About 1 to 3 feet covers the likely range for 2100 here, and 6 feet is near the worst-case High scenario. This is NOAA's screening model. It shows the scale of flooding, not the exact edge, and leaves out waves, erosion, and storms, so a real storm reaches farther. Map data from NOAA Office for Coastal Management.</figcaption>
+          </figure>
+          <div class="unknown">
+            <span class="conf"><svg><use href="#i-unknown"/></svg>Still unknown</span>
+            <ul>
+              <li>How fast the big ice sheets melt after 2050.</li>
+              <li>Flood exposure for Baywood Park and Cuesta-by-the-Sea on their own. We found no study that analyzes them separately.</li>
+              <li>The exact number of homes and roads at risk in Los Osos under each scenario.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="back" style="margin-top:32px"><a href="#questions">Back to the questions</a></p>
+    </div>
+  </section>
+
+  <!-- BAY -->
+  <section class="chapter" id="bay" aria-labelledby="h-bay">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">Eelgrass, mudflat, and pickleweed marsh</p>
+        <h2 id="h-bay">The bay's eelgrass and salt marsh</h2>
+      </div>
+      <div class="answer">
+        <span class="label">The short answer</span>
+        <p>Morro Bay's eelgrass crashed by more than 90 percent and then came back to a record extent. The salt marsh is keeping pace with sea level for now. Faster sea level rise would turn much of it into mudflat unless more sediment arrives or the marsh has room to move uphill.</p>
+      </div>
+      <div class="chap-body">
+        <div class="col">
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Eelgrass covered about 344 acres in 2007 and about 13 acres in 2017. By 2023 it covered about 750 acres, a record, though the 2023 survey used new mapping methods.<a class="ref" href="#r8">8</a></p></li>
+            <li><span class="conf c-unknown"><svg><use href="#i-unknown"/></svg>Not yet known</span><p>Nobody has pinned down why the eelgrass crashed. The Estuary Program says many natural and human factors played a part.<a class="ref" href="#r8">8</a> A Cal Poly study found back-bay water warmer, saltier, murkier, and lower in oxygen than water near the mouth. Those conditions stress eelgrass and stand in the way of recovery in the back bay.<a class="ref" href="#r9">9</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>The Estuary Program says the recovery likely came from several causes acting together. Shifts in the height of the bay floor, water quality, eelgrass spreading on its own, and restoration all played a part. Crews moved more than 15,000 plants to 39 sites from 2017 to 2022. Several years of colder-than-average water likely helped too.<a class="ref" href="#r8">8</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Eelgrass roots hold the bay floor in place. After the eelgrass vanished, more than 90 percent of formerly vegetated spots eroded, by 10 centimeters on average and up to half a meter.<a class="ref" href="#r10">10</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Fish changed with the eelgrass. Eelgrass specialists like the bay pipefish declined, and fish that favor bare mud, like the speckled sanddab, increased. The total number of fish did not drop.<a class="ref" href="#r11">11</a> After the recovery, bay pipefish made up more than 40 percent of the fish caught in the fall 2023 and spring 2024 surveys combined.<a class="ref" href="#r12">12</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Warm water favors eelgrass wasting disease. Studies along the Pacific coast tie warmer summers to more disease.<a class="ref" href="#r13">13</a><a class="ref" href="#r14">14</a> In Morro Bay, researchers are still testing whether the pathogen attacks healthy plants or mostly weakened ones. Early results found it on both.<a class="ref" href="#r15">15</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The marsh surface rises about 1 millimeter per year, close to the local rate of sea level rise. Morro Bay builds up sediment more slowly than any of the 16 California marshes in the study.<a class="ref" href="#r16">16</a><a class="ref" href="#r1">1</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>Faster sea level rise turns much of Morro Bay's marsh into mudflat in model projections. A 2016 USGS study of seven California estuaries found Morro Bay and the Tijuana River Estuary the most vulnerable under a mid-range sea level scenario.<a class="ref" href="#r17">17</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>Roads, homes, and steep slopes block the marsh from moving uphill in many places. Scientists call this coastal squeeze.<a class="ref" href="#r18">18</a><a class="ref" href="#r21">21</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Sediment washed off ranch and farm land filled about a fifth of the bay's volume between 1884 and 1998. Tidal marsh grew by about 200 acres over roughly the same century.<a class="ref" href="#r19">19</a></p></li>
+          </ul>
+        </div>
+        <div class="col">
+          <figure class="fig" style="margin:0">
+            <h3>Eelgrass in Morro Bay</h3>
+            <p class="sub">Acres of eelgrass in mapped years</p>
+            <svg class="chart" id="chart-eelgrass" role="img" aria-label="Bar chart of eelgrass acres: 2007, 344; 2017, 13; 2019, 37 to 42; 2020, 146; 2021, 500; 2023, 750"></svg>
+            <figcaption>Mapping methods changed over the years, so the bars give a rough picture rather than exact comparisons. The 2023 survey used a new mapping buffer and a different season, so it likely runs high compared with earlier years. Data from the Morro Bay National Estuary Program.<a class="ref" href="#r8">8</a></figcaption>
+          </figure>
+          <div class="unknown">
+            <span class="conf"><svg><use href="#i-unknown"/></svg>Still unknown</span>
+            <ul>
+              <li>What caused the eelgrass crash, and whether it can happen again.</li>
+              <li>How much sediment will reach the marsh. Storms change the supply, and the Chorro Flats floodplain, which has trapped creek sediment for over 25 years, is now at or near capacity.<a class="ref" href="#r7">7</a></li>
+              <li>New USGS projections for Morro Bay came out in 2026. They include marsh moving uphill and different sediment supplies. A plain-language summary is not out yet.<a class="ref" href="#r20">20</a></li>
+              <li>Why Morro Bay's marsh records disagree. Radiocarbon dates on old sediment layers give buildup near 8 millimeters per year, but recent layers suggest much less.<a class="ref" href="#r17">17</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="back" style="margin-top:32px"><a href="#questions">Back to the questions</a></p>
+    </div>
+  </section>
+
+  <!-- WILDLIFE -->
+  <section class="chapter" id="wildlife" aria-labelledby="h-wild">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">Christmas Bird Count circle · centered at Turri Rd and Los Osos Valley Rd</p>
+        <h2 id="h-wild">Birds and wildlife</h2>
+      </div>
+      <div class="answer">
+        <span class="label">The short answer</span>
+        <p>Morro Bay is one of the richest places for birds in California. Climate change reaches them mostly through their habitat. Eelgrass, mudflats, marsh, and beaches all shift as the sea rises and the water warms. Some local declines have other causes, so each species needs its own look.</p>
+      </div>
+      <div class="chap-body">
+        <div class="col">
+          <h3>Birds of the bay</h3>
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The Morro Bay Christmas Bird Count averages a little under 200 species a winter. In 2022 volunteers counted 200 species and 45,349 birds.<a class="ref" href="#r22">22</a> The count has logged 323 species since 1948.<a class="ref" href="#r26">26</a> In the 2023 to 2024 count, Morro Bay joined San Diego and Rancho Santa Fe among California counts that reached 200 species.<a class="ref" href="#r23">23</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Up to about 20,000 shorebirds a year feed on the bay's mudflats while migrating along the Pacific Flyway.<a class="ref" href="#r24">24</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Black brant are small sea geese that eat eelgrass. State surveys from the 1930s to the 1960s counted up to 11,800 in Morro Bay. The peak count fell to 319 in the winter of 2016 to 2017. In January 2025 a survey counted just under 1,000, the most since 2010.<a class="ref" href="#r25">25</a><a class="ref" href="#r26">26</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>More brant now spend the winter in Alaska instead of flying south. Fewer than 10 percent did so in the late 2000s. Almost 40 percent did by 2017.<a class="ref" href="#r25">25</a> In winter 2023, more brant stayed in Alaska than went to Mexico for the first time on record.<a class="ref" href="#r26">26</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Warmer Alaska winters are the leading explanation. At the tip of the Alaska Peninsula, days when ice blocked the birds from eelgrass fell by about a third from 1963 to 2004.<a class="ref" href="#r27">27</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>North America has lost about 37 percent of its shorebirds since 1970.<a class="ref" href="#r28">28</a> Morro Bay's wintering shorebirds declined for years, then jumped in November 2024. It is too soon to call that a recovery.<a class="ref" href="#r26">26</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>Audubon scientists rated 64 percent of 604 North American bird species as vulnerable to climate change. Holding warming to 1.5°C lowers the risk for 76 percent of those vulnerable species.<a class="ref" href="#r29">29</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Rising seas squeeze the mudflats where shorebirds feed. A study of five major U.S. shorebird sites projected losses of 20 to 70 percent of intertidal feeding habitat at four of them. Losses were worst where seawalls or steep land block the shore from moving inland.<a class="ref" href="#r30">30</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Western snowy plovers, a federally threatened shorebird, nest on the Morro Bay sandspit. Nest counts fell from 2015 to 2023, then rose in 2024 to a five-year high. Only 34 percent of 2024 nests succeeded. Coyotes are the main cause of nest failure on the sandspit.<a class="ref" href="#r26">26</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Sea level rise could take away more of the open beach that plovers need for nesting.<a class="ref" href="#r31">31</a></p></li>
+          </ul>
+          <h3>Monarch butterflies</h3>
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Western monarchs spend the winter in coastal groves. The western population numbered in the low millions in the 1980s.<a class="ref" href="#r32">32</a> Volunteers counted under 2,000 in 2020, more than 335,000 in 2022, and about 12,000 in 2025.<a class="ref" href="#r32">32</a><a class="ref" href="#r34">34</a> The Pismo State Beach grove alone held 24,128 in 2022.<a class="ref" href="#r34">34</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>One study found stronger links between the monarch decline and coastal development and pesticide use than with climate. The authors could not fully separate the causes. Populations grew faster after warmer winters at the groves, not slower.<a class="ref" href="#r36">36</a></p></li>
+          </ul>
+          <h3>Species found almost nowhere else</h3>
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The Morro shoulderband snail lives around Los Osos and Morro Bay. In 2022 federal biologists moved it from endangered to threatened. It depends on moisture from rain and fog. Longer droughts are likely to kill more snails during their summer dormancy, and climate change is a listed future threat. Nobody monitors its numbers systematically, so its trend is unknown.<a class="ref" href="#r37">37</a><a class="ref" href="#r38">38</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Nobody has confirmed a Morro Bay kangaroo rat in the wild since 1986. Camera surveys of the sandspit in 2021 and 2022 found none. Habitat loss to development, and to scrub growing old and dense, drove its decline.<a class="ref" href="#r39">39</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Morro manzanita grows on the old dune sands of Los Osos and Baywood. It has been federally threatened since 1994, and the state named it a candidate for endangered status in 2025. Its seedlings dry out in summer drought, and both too much fire and too little fire harm it.<a class="ref" href="#r40">40</a><a class="ref" href="#r38">38</a></p></li>
+          </ul>
+          <h3>Steelhead in the creeks</h3>
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Steelhead trout live in Chorro Creek and its tributaries. They are federally threatened. A 2023 federal review cites the 2012 to 2017 drought and the 2014 to 2016 ocean heatwave as recent blows. It calls climate change a long-term threat through lower summer flows and warmer water.<a class="ref" href="#r41">41</a><a class="ref" href="#r42">42</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Restoration helps. Crews have removed non-native Sacramento pikeminnow from Chorro Creek since 2017, and adult pikeminnow numbers have dropped.<a class="ref" href="#r42">42</a></p></li>
+          </ul>
+        </div>
+        <div class="col">
+          <figure class="fig" style="margin:0">
+            <h3>Black brant in Morro Bay</h3>
+            <p class="sub">Highest count in a winter, plus the most recent survey</p>
+            <svg class="chart" id="chart-brant" role="img" aria-label="Bar chart of brant peak counts: 1930s to 1960s up to 11,800; 1997 under 700; 2001, 4,600; 2016 to 2017, 319; January 2025 about 1,000"></svg>
+            <figcaption>Early counts come from state surveys. Recent counts come from volunteer surveys.<a class="ref" href="#r25">25</a><a class="ref" href="#r26">26</a></figcaption>
+          </figure>
+          <figure class="fig" style="margin:0">
+            <h3>Western monarchs</h3>
+            <p class="sub">Butterflies tallied in the Western Monarch Count, all sites</p>
+            <svg class="chart" id="chart-monarch" role="img" aria-label="Bar chart of western monarch counts: 2020, 1,901; 2021, 247,237; 2022, 335,479; 2024, 9,119; 2025, 12,260"></svg>
+            <figcaption>The 2023 count is not shown. The count began in 1997.<a class="ref" href="#r32">32</a><a class="ref" href="#r33">33</a><a class="ref" href="#r34">34</a></figcaption>
+          </figure>
+          <div class="unknown">
+            <span class="conf"><svg><use href="#i-unknown"/></svg>Still unknown</span>
+            <ul>
+              <li>Whether brant numbers in Morro Bay keep climbing now that the eelgrass is back.</li>
+              <li>Whether the November 2024 jump in shorebirds lasts.</li>
+              <li>How changes in fog, drought, and fire will affect the dune scrub of Los Osos and its rare species. We found no published study for Los Osos.</li>
+              <li>Whether Morro Bay kangaroo rats survive on private land that has never been surveyed.<a class="ref" href="#r39">39</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="back" style="margin-top:32px"><a href="#questions">Back to the questions</a></p>
+    </div>
+  </section>
+
+  <!-- FOG -->
+  <section class="chapter" id="fog" aria-labelledby="h-fog">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">The summer marine layer</p>
+        <h2 id="h-fog">Fog and temperature</h2>
+      </div>
+      <div class="answer">
+        <span class="label">The short answer</span>
+        <p>Summer fog keeps Los Osos cool and brings moisture to coastal plants. Fog declined on parts of the California coast last century. Nobody knows yet what fog will do here next. The coast will warm less than inland valleys, but extreme heat days will still become more common.</p>
+      </div>
+      <div class="col" style="margin-bottom:40px">
+        <h3>How our summer fog works</h3>
+        <ol class="steps">
+          <li>Spring and summer winds from the northwest push surface water away from the coast.</li>
+          <li>Cold water wells up from below to replace it. Scientists call this upwelling.</li>
+          <li>Air over the cold water cools and forms a low, flat cloud layer called the marine layer.</li>
+          <li>Hot inland valleys pull that cool, foggy air ashore. A bigger temperature gap between coast and inland goes with more fog.<a class="ref" href="#r43">43</a><a class="ref" href="#r46">46</a></li>
+        </ol>
+      </div>
+      <div class="chap-body">
+        <div class="col">
+          <ul class="findings">
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>In the coast redwood region of northern and central California, summer fog dropped from an estimated 56 percent of hours in the early 1900s to about 42 percent. That is about 3 fewer hours of fog a day. Airport fog records start in 1951, and the earlier part is estimated from temperature records.<a class="ref" href="#r43">43</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Summer low cloud along the West Coast fell about 5 percent between the 1950s and the 2000s. Years with warmer ocean water had less cloud.<a class="ref" href="#r44">44</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>In Southern California, city heat raised the base of the clouds and cut fog. Local land use matters as well as global warming.<a class="ref" href="#r45">45</a></p></li>
+            <li><span class="conf c-unknown"><svg><use href="#i-unknown"/></svg>Not yet known</span><p>Nobody knows yet whether fog here will increase or decrease. Warmer inland air can pull more marine air ashore. More mixing at the top of the marine layer can dry it out. Climate models handle these processes poorly.<a class="ref" href="#r46">46</a><a class="ref" href="#r2">2</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>In some coastal ecosystems, such as redwood forests, fog supplies up to a third of the water plants receive.<a class="ref" href="#r2">2</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>California has warmed almost 3°F since the early 1900s.<a class="ref" href="#r47">47</a> Nights warmed faster than days.<a class="ref" href="#r48">48</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>The ocean buffers the coast, so coastal towns warm less than inland areas.<a class="ref" href="#r2">2</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>Extreme heat days become more common. Countywide they rise from about 4 a year to 26 with lower emissions, or 50 with higher emissions, by late this century. In the city of San Luis Obispo the rise is smaller, from about 4 to 10 or 18.<a class="ref" href="#r2">2</a><a class="ref" href="#r49">49</a></p></li>
+          </ul>
+        </div>
+        <div class="col">
+          <figure class="fig" style="margin:0">
+            <h3>Extreme heat days per year</h3>
+            <p class="sub">Late this century (2070 to 2099), compared with 1961 to 1990</p>
+            <div class="seg" role="group" aria-label="Emissions path">
+              <button type="button" id="heat-low" data-s="low" aria-pressed="false">Lower emissions</button>
+              <button type="button" id="heat-high" data-s="high" aria-pressed="true">Higher emissions</button>
+            </div>
+            <div class="heatrows" id="heatrows"></div>
+            <div class="keyrow"><span><i class="dot" aria-hidden="true"></i>1961 to 1990</span><span><i class="dot add" aria-hidden="true"></i>Added by late century</span></div>
+            <figcaption>One square is one day. An extreme heat day is hotter than 98 percent of past warm-season days in that place. In the city of San Luis Obispo that means about 90°F. The county average includes hot inland valleys. The county table in the source labels both scenario columns RCP4.5. We read the second, larger column as higher emissions, which matches the report's other tables. Nobody has published these numbers for Los Osos itself.<a class="ref" href="#r2">2</a><a class="ref" href="#r49">49</a></figcaption>
+          </figure>
+          <div class="unknown">
+            <span class="conf"><svg><use href="#i-unknown"/></svg>Still unknown</span>
+            <ul>
+              <li>Whether summer fog on the Central Coast will increase, decrease, or hold steady.</li>
+              <li>Why fog records on land show declines while ship records at sea show increases.<a class="ref" href="#r2">2</a></li>
+              <li>How much of the past fog decline came from natural ocean cycles and how much from warming.</li>
+              <li>Heat projections for Los Osos itself.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="back" style="margin-top:32px"><a href="#questions">Back to the questions</a></p>
+    </div>
+  </section>
+
+  <!-- RAIN -->
+  <section class="chapter" id="rain" aria-labelledby="h-rain">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">Atmospheric rivers · January 2023</p>
+        <h2 id="h-rain">Rain, drought, and fire</h2>
+      </div>
+      <div class="answer">
+        <span class="label">The short answer</span>
+        <p>Expect bigger swings. Wet extremes become more common, dry extremes become somewhat more common, and sudden flips between them happen more often. Models disagree about whether total yearly rain goes up or down.</p>
+      </div>
+      <div class="chap-body">
+        <div class="col">
+          <ul class="findings">
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>In climate projections under high emissions, sudden swings from very dry to very wet years become 25 to 100 percent more common in California by late this century.<a class="ref" href="#r50">50</a> Researchers see rising swings between wet and dry worldwide.<a class="ref" href="#r53">53</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>Atmospheric rivers bring the heaviest storms. Nearly all of the projected increase in heavy and extreme rain comes from them.<a class="ref" href="#r51">51</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>One major study finds climate change has already doubled the risk of a month-long California megastorm.<a class="ref" href="#r52">52</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Models disagree on whether California's total yearly rain goes up or down.<a class="ref" href="#r51">51</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Water years 2012 to 2015 were the driest four in a row on record in California.<a class="ref" href="#r48">48</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>Tree rings show 2000 to 2021 was the driest 22-year stretch in about 1,000 years for California and the rest of the Southwest.<a class="ref" href="#r48">48</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>On January 9, 2023, an atmospheric river forced evacuations in Los Osos and Morro Bay and damaged several Los Osos homes.<a class="ref" href="#r54">54</a></p></li>
+          </ul>
+        </div>
+        <div class="col">
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>In 2025 San Luis Obispo County adopted the new state fire hazard maps for unincorporated areas such as Los Osos. The new maps expand high and very high hazard zones in coastal and foothill parts of Los Osos and Morro Bay.<a class="ref" href="#r55">55</a><a class="ref" href="#r56">56</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The maps rate hazard from the land, plants, and typical weather. They leave out home hardening and brush clearing. The state insurance department says the maps do not set insurance rates.<a class="ref" href="#r55">55</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Fog shades and dampens brush. In Southern California, the loss of summer cloud cover has dried out fuels and raised fire potential.<a class="ref" href="#r57">57</a></p></li>
+          </ul>
+          <div class="unknown">
+            <span class="conf"><svg><use href="#i-unknown"/></svg>Still unknown</span>
+            <ul>
+              <li>Whether yearly rain totals here rise or fall.</li>
+              <li>How fog changes will shift fire risk on the Central Coast.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="back" style="margin-top:32px"><a href="#questions">Back to the questions</a></p>
+    </div>
+  </section>
+
+  <!-- OCEAN -->
+  <section class="chapter" id="ocean" aria-labelledby="h-ocean">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">California Current · Estero Bay</p>
+        <h2 id="h-ocean">The ocean</h2>
+      </div>
+      <div class="answer">
+        <span class="label">The short answer</span>
+        <p>The ocean off Morro Bay is warmer and more acidic than it used to be, and marine heatwaves hit more often. Upwelling makes this coast special. It brings up cold, nutrient-rich water that feeds sea life. That same deep water carries low oxygen and high acidity.</p>
+      </div>
+      <div class="chap-body">
+        <div class="col">
+          <h3>Heat</h3>
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>California's coastal ocean warmed about 0.7°C (1.3°F) from 1900 to 2016.<a class="ref" href="#r58">58</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The 2014 to 2016 marine heatwave, nicknamed the Blob, warmed West Coast waters 1 to 4°C above normal.<a class="ref" href="#r58">58</a> More than 3,300 California sea lions stranded in early 2015, about ten times normal.<a class="ref" href="#r59">59</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Sunflower sea stars collapsed by 80 to 100 percent along roughly 1,900 miles (3,000 km) of coast in those years, linked to a disease epidemic and the heatwave.<a class="ref" href="#r60">60</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>In 2015 the largest toxic algal bloom on record spread along the West Coast.<a class="ref" href="#r61">61</a> Testing of crab from eight ports, including Morro Bay, found the toxin above the state safety limit, and the state delayed the recreational Dungeness crab season.<a class="ref" href="#r62">62</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>Marine heatwave days doubled worldwide from 1982 to 2016. At 2°C of global warming they become about 23 times as common as before the industrial era.<a class="ref" href="#r63">63</a></p></li>
+          </ul>
+          <h3>Upwelling</h3>
+          <ul class="findings">
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Under high emissions, climate models project weaker summer upwelling winds between about 30°N and 38°N, which includes Morro Bay. The models agree on the direction there. Across the whole California Current, the average change is smaller than the spread between models.<a class="ref" href="#r64">64</a> The state assessment projects stronger spring upwelling winds.<a class="ref" href="#r58">58</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>In 2025 strong upwelling held a large offshore heatwave away from the coast.<a class="ref" href="#r65">65</a></p></li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Acid and oxygen</h3>
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Upwelling brings water that dissolves shells onto the continental shelf.<a class="ref" href="#r66">66</a> The amount of this corrosive water off California is now six times larger than before widespread fossil fuel use. In some years more than 80 percent of the water off Northern and Central California is corrosive.<a class="ref" href="#r67">67</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>In San Luis Obispo Bay, bottom water dropped below 2 milligrams of oxygen per liter in late summer 2017. Researchers there used 4.6 milligrams per liter as the threshold for low oxygen.<a class="ref" href="#r68">68</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Local oyster farms report mixed views. A Grassy Bar Oyster Company farmer says acidification has made things harder for hatcheries, where baby oysters first build shells. A Morro Bay Oyster Company crew member says local shells stay strong.<a class="ref" href="#r69">69</a></p></li>
+          </ul>
+          <h3>Otters, sharks, and kelp</h3>
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>Morro Bay lies in the southern part of the sea otter's range, from Cayucos to Gaviota. From 2015 to 2019, otters in that stretch declined about 1.6 percent a year.<a class="ref" href="#r70">70</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>White shark bites hold otters back most. In the southern range, the estimated chance that a stranded otter had shark bites rose from 8 percent in 1990 to 68 percent in 2013.<a class="ref" href="#r70">70</a> The shark-bite season stretched from about 2 months to 8 months a year.<a class="ref" href="#r71">71</a> The federal assessment names warming water as one reason more young white sharks show up.<a class="ref" href="#r70">70</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>North of the otter range, in Sonoma and Mendocino counties, bull kelp canopy shrank by more than 90 percent along about 220 miles (350 km) of coast after the sea star die-off and the heatwave. Purple urchin barrens took over.<a class="ref" href="#r72">72</a> Kelp losses on the central coast were patchier.<a class="ref" href="#r73">73</a></p></li>
+          </ul>
+          <div class="unknown">
+            <span class="conf"><svg><use href="#i-unknown"/></svg>Still unknown</span>
+            <ul>
+              <li>How stronger spring and weaker summer upwelling winds will balance out near 35°N, the latitude of Morro Bay.</li>
+              <li>When acidification and low oxygen will show up as a clear trend inside Morro Bay. We found no long pH record for the bay.</li>
+              <li>Which warm years will produce toxic algal blooms.</li>
+              <li>Whether eelgrass and creek water buffer acidity inside the bay.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="back" style="margin-top:32px"><a href="#questions">Back to the questions</a></p>
+    </div>
+  </section>
+
+  <!-- GROUNDWATER -->
+  <section class="chapter" id="groundwater" aria-labelledby="h-gw">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">Los Osos Basin · Lower Aquifer</p>
+        <h2 id="h-gw">Water under our feet</h2>
+      </div>
+      <div class="answer">
+        <span class="label">The short answer</span>
+        <p>Los Osos depends on its local groundwater basin. Seawater has crept into the deep aquifer for decades because of pumping. Sea level rise adds pressure from the ocean side. The basin's older model held sea level fixed, and we found no public statement that the new 2025 model includes sea level rise.</p>
+      </div>
+      <div class="chap-body">
+        <div class="col">
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The seawater front in the Lower Aquifer has advanced inland for decades.<a class="ref" href="#r75">75</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>In 2025 the front pulled back in the upper zone of the deep aquifer but moved inland in its deepest zone. The monitoring report calls the deep intrusion a significant threat. It says halting it will take a large cut in deep pumping in the western part of the basin.<a class="ref" href="#r74">74</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The basin tracks saltiness with a chloride number. The goal is 100 milligrams per liter or less. It was 230 in 2025.<a class="ref" href="#r74">74</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The basin's sustainable yield for 2026 is 2,000 acre-feet, 380 less than before. A new groundwater model set the lower number.<a class="ref" href="#r74">74</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>Fresh groundwater floats on denser seawater. Seawater is about 2.5 percent heavier. In this basin, a freshwater level about 10 feet above sea level holds the saltwater boundary roughly 400 feet down.<a class="ref" href="#r77">77</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Rising seas push on the ocean side of that balance. The same freshwater level gives less protection as sea level climbs. The basin's older model, used until 2025, held sea level fixed. We found no study that measures this effect for Los Osos.<a class="ref" href="#r76">76</a><a class="ref" href="#r77">77</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Statewide modeling shows 1 meter of sea level rise spreads shallow groundwater flooding 50 to 130 meters farther inland.<a class="ref" href="#r78">78</a></p></li>
+          </ul>
+        </div>
+        <div class="col">
+          <figure class="fig" style="margin:0">
+            <h3>Two basin health numbers</h3>
+            <p class="sub">From the Los Osos Basin annual monitoring reports</p>
+            <div class="gw-charts">
+              <div><h4>Chloride (mg/L), goal 100 or lower</h4><svg class="chart" id="chart-cl" role="img" aria-label="Chloride metric: 2022, 184; 2023, 199; 2024, 249; 2025, 230; goal 100 or lower"></svg></div>
+              <div><h4>Water level (ft above sea level), goal 8 or higher</h4><svg class="chart" id="chart-wl" role="img" aria-label="Water level metric: 2022, 2.5; 2023, 4.3; 2024, 4.1; 2025, 3.5; goal 8 or higher"></svg></div>
+            </div>
+            <figcaption>Dashed lines mark the basin goals. Chloride should stay at 100 or lower. The water level should reach 8 feet or higher.<a class="ref" href="#r74">74</a><a class="ref" href="#r75">75</a></figcaption>
+          </figure>
+          <div class="unknown">
+            <span class="conf"><svg><use href="#i-unknown"/></svg>Still unknown</span>
+            <ul>
+              <li>Whether the basin's new groundwater model includes a sea level rise scenario.</li>
+              <li>How sea level rise and pumping together will move the seawater front.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="back" style="margin-top:32px"><a href="#questions">Back to the questions</a></p>
+    </div>
+  </section>
+
+  <!-- EL NIÑO -->
+  <section class="chapter" id="elnino" aria-labelledby="h-enso">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">The El Niño and La Niña cycle · ENSO</p>
+        <h2 id="h-enso">El Niño and La Niña</h2>
+      </div>
+      <div class="answer">
+        <span class="label">The short answer</span>
+        <p>El Niño and La Niña are a natural Pacific cycle that rides on top of climate change. A very strong El Niño is peaking over the winter of 2026 to 2027. Here it means higher winter seas, bigger waves, and warmer ocean water. It does not promise a wet winter. The Central Coast sits where the rain signal is weak.</p>
+      </div>
+
+      <div class="nowcard" aria-labelledby="now-h">
+        <span class="asof"><span class="pulse" aria-hidden="true"></span>Current status · as of December 2026</span>
+        <h3 id="now-h">El Niño is near its peak</h3>
+        <ul>
+          <li>NOAA's December 10, 2026 update keeps the El Niño Advisory in effect and calls the event very strong, among the strongest on record.<a class="ref" href="#r80">80</a></li>
+          <li>Forecasters expect it to peak within a month or two, then weaken through spring 2027.<a class="ref" href="#r80">80</a></li>
+          <li>They give better than an 81 percent chance it stays strong to very strong into early 2027.<a class="ref" href="#r80">80</a></li>
+          <li>The odds it sets an all-time record have eased to about 1 in 4.<a class="ref" href="#r80">80</a></li>
+          <li>Last winter, 2025 to 2026, was a weak La Niña. This outlook changes every month.</li>
+        </ul>
+      </div>
+
+      <div class="chap-body">
+        <div class="col">
+          <ul class="findings">
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>El Niño and La Niña are the warm and cool phases of a natural seesaw in the tropical Pacific. The trade winds, the ocean, and the rain belt all shift together. A full swing comes every 3 to 7 years.<a class="ref" href="#r79">79</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>We are in a strong El Niño now. NOAA's December 2026 update calls it very strong and among the strongest on record, and expects it to peak this winter before weakening in spring 2027.<a class="ref" href="#r80">80</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>El Niño does not reliably mean a wet winter here. The boost is strong and dependable only in Southern California. The Central Coast sits in a transition zone where the signal is weak, and single years vary a lot.<a class="ref" href="#r81">81</a><a class="ref" href="#r2">2</a></p></li>
+            <li><span class="conf c-well"><svg><use href="#i-well"/></svg>Well supported</span><p>El Niño raises winter sea level along the California coast, by up to about 30 centimeters (1 foot) above normal, on top of the slow long-term rise. Winter waves run about 30 percent stronger on average.<a class="ref" href="#r2">2</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>The strong 2015 to 2016 El Niño drove the worst West Coast beach erosion on record. Shoreline retreat ran about 76 percent above normal, and winter wave energy matched or beat past records.<a class="ref" href="#r82">82</a></p></li>
+            <li><span class="conf c-measured"><svg><use href="#i-measured"/></svg>Measured</span><p>El Niño warms the water here and weakens the cold, food-rich upwelling. Warm-water species move north and the food web strains. In 2015 to 2016 it stacked on the Blob marine heatwave and made it worse. La Niña does the reverse and strengthens upwelling.<a class="ref" href="#r83">83</a> <a href="#ocean">See the ocean chapter.</a></p></li>
+            <li><span class="conf c-partial"><svg><use href="#i-partial"/></svg>Partial evidence</span><p>Whether a warmer world makes El Niño and La Niña stronger is unsettled. The IPCC gives it low confidence. Models do agree their rainfall swings in the tropical Pacific will likely grow, and that the cycle stays the main year-to-year driver.<a class="ref" href="#r84">84</a></p></li>
+          </ul>
+        </div>
+        <div class="col">
+          <figure class="fig enso-fig" style="margin:0">
+            <h3>What each phase does here</h3>
+            <p class="sub">Switch between the two. The schematic shows the tropical Pacific. The list shows what it means for the Central Coast.</p>
+            <div class="seg" role="group" aria-label="ENSO phase">
+              <button type="button" data-enso="nino" aria-pressed="true">El Niño</button>
+              <button type="button" data-enso="nina" aria-pressed="false">La Niña</button>
+            </div>
+            <svg class="enso-schem" id="enso-schem" viewBox="0 0 360 210" role="img" aria-label="Cross-section of the tropical Pacific showing trade winds, warm and cool surface water, and upwelling off California"></svg>
+            <div class="effects" id="enso-effects"></div>
+            <figcaption>El Niño weakens the trade winds and lets warm water spread east toward the Americas. La Niña strengthens them, piles warm water in the west, and boosts cold upwelling off California, marked by the arrow on the right. Rain on the Central Coast stays uncertain in both.<a class="ref" href="#r79">79</a><a class="ref" href="#r81">81</a></figcaption>
+          </figure>
+          <div class="unknown">
+            <span class="conf"><svg><use href="#i-unknown"/></svg>Still unknown</span>
+            <ul>
+              <li>Whether this El Niño actually becomes historic. It is still developing, and the forecast shifts monthly.</li>
+              <li>Whether this winter turns wet here. The Central Coast rain signal is weak either way.</li>
+              <li>Whether climate change is making El Niño and La Niña stronger.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="back" style="margin-top:32px"><a href="#questions">Back to the questions</a></p>
+    </div>
+  </section>
+
+  <!-- STACKING -->
+  <section class="chapter" id="stacking" aria-labelledby="h-stack">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">Why the water stacks up</p>
+        <h2 id="h-stack">When it all lines up</h2>
+      </div>
+      <div class="answer">
+        <span class="label">The short answer</span>
+        <p>The sea does not flood from one cause. It floods when several pile onto the same day. Slow sea level rise raises the baseline, a king tide lifts the water, a strong El Niño adds more, and a marine heat wave nudges it higher still. Climate change raises the floor under all of it, so a smaller coincidence now reaches the flood line. Toggle the drivers and watch the stack grow.</p>
+      </div>
+      <div class="stack-chips" id="stack-chips" role="group" aria-label="Water level drivers" style="margin-bottom:20px"></div>
+      <p class="stack-read" id="stack-read" style="margin:0 0 30px"></p>
+      <div class="chap-body">
+        <div class="col">
+          <figure class="fig" style="margin:0">
+            <h3>Stacking it up</h3>
+            <p class="sub">The daily tide rides on a baseline that each driver lifts. When the crests clear the flood line, the high tides flood.</p>
+            <svg class="supwave" id="supwave" viewBox="0 0 520 240" role="img" aria-label="Diagram of the daily tide riding on a baseline raised by sea level rise, king tides, El Niño and a marine heat wave, with a flood line"></svg>
+            <figcaption>Heights are feet above today's everyday high tide, and the numbers are illustrative. The tide here swings about 5 feet a day. A king tide reaches roughly a foot above the everyday high. A strong El Niño adds up to about a foot, carried up our coast by Kelvin waves. A warm spell adds a few inches. The flood line is a rough stand-in for where low streets start to go under.</figcaption>
+          </figure>
+        </div>
+        <div class="col">
+          <figure class="fig" style="margin:0">
+            <h3>Where it floods</h3>
+            <p class="sub">The map jumps to NOAA's flood layer nearest the stacked total. Pan and zoom.</p>
+            <div id="stackmap"></div>
+            <figcaption>The blue grows as you stack the drivers. Same screening model as the shoreline map. It shows the scale of flooding, not the exact edge, and leaves out waves and storms. Map data from NOAA Office for Coastal Management.</figcaption>
+          </figure>
+          <div class="unknown">
+            <span class="conf"><svg><use href="#i-unknown"/></svg>Keep in mind</span>
+            <ul>
+              <li>These are round, illustrative heights, not a forecast for one address.</li>
+              <li>Waves and storm surge stack on top of all this and push the water farther inland.</li>
+              <li>How often the pieces line up in the future depends on how fast the baseline rises.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="back" style="margin-top:32px"><a href="#questions">Back to the questions</a></p>
+    </div>
+  </section>
+
+  <!-- INVOLVED -->
+  <section class="chapter" id="involved" aria-labelledby="h-inv">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">Local science needs local people</p>
+        <h2 id="h-inv">Get involved</h2>
+      </div>
+      <ul class="involve">
+        <li><strong>Count birds</strong>Morro Coast Audubon runs the Morro Bay Christmas Bird Count each winter. <a href="https://www.morrocoastaudubon.org" target="_blank" rel="noopener">morrocoastaudubon.org</a></li>
+        <li><strong>Watch the bay</strong>The Morro Bay National Estuary Program trains volunteers to monitor the creeks and the bay. <a href="https://www.mbnep.org" target="_blank" rel="noopener">mbnep.org</a></li>
+        <li><strong>Count monarchs</strong>The Western Monarch Count runs three survey windows from mid-October to early January. Volunteers register each year. <a href="https://westernmonarchcount.org" target="_blank" rel="noopener">westernmonarchcount.org</a></li>
+        <li><strong>Follow the water</strong>The Los Osos Basin Management Committee holds public meetings and posts its monitoring reports. <a href="https://lobmc.specialdistrict.org" target="_blank" rel="noopener">lobmc.specialdistrict.org</a></li>
+        <li><strong>Check your fire zone</strong>The State Fire Marshal's map viewer shows the hazard zone for any address. <a href="https://osfm.fire.ca.gov/fhsz" target="_blank" rel="noopener">osfm.fire.ca.gov/fhsz</a></li>
+        <li><strong>Explore flood models</strong>The USGS coastal flood model results for this area are public. <a href="https://doi.org/10.5066/P9NUO62B" target="_blank" rel="noopener">USGS CoSMoS data</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="chapter sources" id="sources" aria-labelledby="h-src">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">84 sources</p>
+        <h2 id="h-src">Sources</h2>
+      </div>
+      <p class="measure" style="color:var(--ink-soft)">Each source carries a label. Peer-reviewed means other scientists vetted it before a journal published it. Agency means a government science agency or program produced it. Report means a consultant or institute wrote it for an agency. Volunteer data comes from organized community counts. News appears only for local events.</p>
+
+      <h3>The shoreline and sea level</h3>
+      <ol start="1">
+        <li id="r1">NOAA Tides and Currents. Sea level trends, Port San Luis, California, station 9412110 (record 1945 to 2025). <a href="https://tidesandcurrents.noaa.gov/sltrends/sltrends_station.shtml?id=9412110" target="_blank" rel="noopener">tidesandcurrents.noaa.gov</a><span class="kind">Agency</span></li>
+        <li id="r2">Langridge, R. (2018). Central Coast Summary Report. California's Fourth Climate Change Assessment, SUM-CCCA4-2018-006. <a href="https://www.energy.ca.gov/sites/default/files/2019-11/Reg_Report-SUM-CCCA4-2018-006_CentralCoast_ADA.pdf" target="_blank" rel="noopener">energy.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r3">California Ocean Protection Council and California Ocean Science Trust (2024). State of California Sea Level Rise Guidance: 2024 Science and Policy Update. <a href="https://opc.ca.gov/wp-content/uploads/2024/05/California-Sea-Level-Rise-Guidance-2024-508.pdf" target="_blank" rel="noopener">opc.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r4">California Coastal Commission (2024). Sea Level Rise Policy Guidance, Appendix F, Table F-9 (Port San Luis projections). <a href="https://documents.coastal.ca.gov/assets/slr/guidance/2024/AppF_2024AdoptedSLRPolicyGuidanceUpdate.pdf" target="_blank" rel="noopener">coastal.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r5">Barnard, P.L., Erikson, L.H., Foxgrover, A.C., Limber, P.L., O'Neill, A.C., and Vitousek, S. (2018, updated 2021). Coastal Storm Modeling System (CoSMoS) for Central California, v3.1. U.S. Geological Survey data release. <a href="https://doi.org/10.5066/P9NUO62B" target="_blank" rel="noopener">doi.org/10.5066/P9NUO62B</a><span class="kind">Agency</span></li>
+        <li id="r6">Morro Bay National Estuary Program (2016, updated 2021). Climate Vulnerability Assessment Report. <a href="https://www.mbnep.org/wp-content/uploads/2021/04/Climate_Report_Final_Draft_2021.pdf" target="_blank" rel="noopener">mbnep.org</a><span class="kind">Agency</span></li>
+        <li id="r7">Morro Bay National Estuary Program (2025). Adapting to rising waters: local efforts to mitigate flood risks in Morro Bay. <a href="https://www.mbnep.org/2025/06/20/adapting-to-rising-waters-local-efforts-to-mitigate-flood-risks-in-morro-bay/" target="_blank" rel="noopener">mbnep.org</a><span class="kind">Agency</span></li>
+      </ol>
+
+      <h3>The bay</h3>
+      <ol start="8">
+        <li id="r8">Morro Bay National Estuary Program (2024). Morro Bay Eelgrass Report 2023. <a href="https://library.mbnep.org/wp-content/uploads/2024/10/2023-Eelgrass-Report_FINAL.pdf" target="_blank" rel="noopener">library.mbnep.org</a><span class="kind">Agency</span></li>
+        <li id="r9">Walter, R.K., Rainville, E.J., and O'Leary, J.K. (2018). Hydrodynamics in a shallow seasonally low-inflow estuary following eelgrass collapse. Estuarine, Coastal and Shelf Science 213, 160–175. <a href="https://doi.org/10.1016/j.ecss.2018.08.026" target="_blank" rel="noopener">doi.org/10.1016/j.ecss.2018.08.026</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r10">Walter, R.K., O'Leary, J.K., Vitousek, S., Taherkhani, M., Geraghty, C., and Kitajima, A. (2020). Large-scale erosion driven by intertidal eelgrass loss in an estuarine environment. Estuarine, Coastal and Shelf Science 243, 106910. <a href="https://doi.org/10.1016/j.ecss.2020.106910" target="_blank" rel="noopener">doi.org/10.1016/j.ecss.2020.106910</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r11">O'Leary, J.K., Goodman, M.C., Walter, R.K., Willits, K., Pondella, D.J., and Stephens, J. (2021). Effects of estuary-wide seagrass loss on fish populations. Estuaries and Coasts 44(8). <a href="https://doi.org/10.1007/s12237-021-00917-2" target="_blank" rel="noopener">doi.org/10.1007/s12237-021-00917-2</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r12">Morro Bay National Estuary Program (2025). Field updates: fish response to eelgrass recovery in Morro Bay. <a href="https://www.mbnep.org/2025/03/14/field-updates-fish-response-to-eelgrass-recovery-in-morro-bay/" target="_blank" rel="noopener">mbnep.org</a><span class="kind">Agency</span></li>
+        <li id="r13">Groner, M.L., Eisenlord, M.E., Yoshioka, R.M., Fiorenza, E.A., et al. (2021). Warming sea surface temperatures fuel summer epidemics of eelgrass wasting disease. Marine Ecology Progress Series 679, 47–58. <a href="https://doi.org/10.3354/meps13902" target="_blank" rel="noopener">doi.org/10.3354/meps13902</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r14">Aoki, L.R., Rappazzo, B., et al. (2022). Disease surveillance by artificial intelligence links eelgrass wasting disease to ocean warming across latitudes. Limnology and Oceanography 67(7), 1577–1589. <a href="https://doi.org/10.1002/lno.12152" target="_blank" rel="noopener">doi.org/10.1002/lno.12152</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r15">Morro Bay National Estuary Program (2026). Partner spotlight: Cuesta College student researches factors impacting eelgrass health. <a href="https://www.mbnep.org/2026/04/24/factors-impacting-eelgrass-health/" target="_blank" rel="noopener">mbnep.org</a><span class="kind">Agency</span></li>
+        <li id="r16">Thorne, K.M., Bristow, M.L., Rankin, L.L., Kovalenko, K.E., Neville, J.A., Freeman, C.M., and Guntenspergen, G.R. (2024). Understanding marsh elevation and accretion processes and vulnerability to rising sea levels across climatic and geomorphic gradients in California, USA. Estuaries and Coasts 47, 1972–1992. <a href="https://doi.org/10.1007/s12237-023-01298-4" target="_blank" rel="noopener">doi.org/10.1007/s12237-023-01298-4</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r17">Thorne, K.M., MacDonald, G.M., Ambrose, R.F., et al. (2016). Effects of climate change on tidal marshes along a latitudinal gradient in California. USGS Open-File Report 2016-1125. <a href="https://doi.org/10.3133/ofr20161125" target="_blank" rel="noopener">doi.org/10.3133/ofr20161125</a><span class="kind">Agency</span></li>
+        <li id="r18">Rincon Consultants (2018). ESHA Analysis: 2050 Sea Level Rise Scenario, for the City of Morro Bay. <a href="https://www.morrobayca.gov/DocumentCenter/View/12572/ESHA-SLR-Assessment-August-2018" target="_blank" rel="noopener">morrobayca.gov</a><span class="kind">Report</span></li>
+        <li id="r19">Satzman, B.P., Baumgarten, S.A., and Casendino, H. (2026). Morro Bay Historical Ecology Study. San Francisco Estuary Institute Publication 1291. <a href="https://www.sfei.org/sites/default/files/biblio/2026-08/SFEI_Morro%20Bay%20Historical%20Ecology%20report_071326_low%20res.pdf" target="_blank" rel="noopener">sfei.org</a><span class="kind">Report</span></li>
+        <li id="r20">Buffington, K.J., and Carr, J.A. (2026). Projected evolution of intertidal habitats in Morro Bay, California under sea-level rise, climate variability, and management scenarios, 2020–2100. USGS data release. <a href="https://doi.org/10.5066/P1BMNQN3" target="_blank" rel="noopener">doi.org/10.5066/P1BMNQN3</a><span class="kind">Agency</span></li>
+        <li id="r21">Thorne, K., MacDonald, G., Guntenspergen, G., et al. (2018). U.S. Pacific coastal wetland resilience and vulnerability to sea-level rise. Science Advances 4, eaao3270. <a href="https://doi.org/10.1126/sciadv.aao3270" target="_blank" rel="noopener">doi.org/10.1126/sciadv.aao3270</a><span class="kind">Peer-reviewed</span></li>
+      </ol>
+
+      <h3>Birds and wildlife</h3>
+      <ol start="22">
+        <li id="r22">Morro Coast Audubon (2023). Results: Morro Bay Christmas Bird Count. <a href="https://www.morrocoastaudubon.org/2023/01/results-morro-bay-christmas-bird-count.html" target="_blank" rel="noopener">morrocoastaudubon.org</a><span class="kind">Volunteer data</span></li>
+        <li id="r23">Sterling, J. (2024). 124th Christmas Bird Count: California. National Audubon Society. <a href="https://www.audubon.org/news/124th-christmas-bird-count-california" target="_blank" rel="noopener">audubon.org</a><span class="kind">Volunteer data</span></li>
+        <li id="r24">Morro Bay National Estuary Program (2016). Birds and Morro Bay. <a href="https://www.mbnep.org/2016/01/22/birds-and-morro-bay/" target="_blank" rel="noopener">mbnep.org</a><span class="kind">Agency</span></li>
+        <li id="r25">California Department of Fish and Wildlife (2018). For 21 years, volunteer has kept tabs on Morro Bay's black brant. Science Spotlight. <a href="https://wildlife.ca.gov/Science-Institute/News/for-21-years-volunteer-has-kept-tabs-on-morro-bays-black-brant1" target="_blank" rel="noopener">wildlife.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r26">Morro Bay National Estuary Program (2026). State of the Bay: Are bird populations that depend on the bay and surrounding lands stable? <a href="https://www.mbnep.org/are-bird-populations-that-depend-on-the-bay-and-surrounding-lands-stable-2026/" target="_blank" rel="noopener">mbnep.org</a><span class="kind">Agency</span></li>
+        <li id="r27">Ward, D.H., Dau, C.P., Tibbitts, T.L., Sedinger, J.S., Anderson, B.A., and Hines, J.E. (2009). Change in abundance of Pacific brant wintering in Alaska: evidence of a climate warming effect? Arctic 62(3), 301–311. <a href="https://doi.org/10.14430/arctic150" target="_blank" rel="noopener">doi.org/10.14430/arctic150</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r28">Rosenberg, K.V., Dokter, A.M., Blancher, P.J., et al. (2019). Decline of the North American avifauna. Science 366, 120–124. <a href="https://doi.org/10.1126/science.aaw1313" target="_blank" rel="noopener">doi.org/10.1126/science.aaw1313</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r29">Bateman, B.L., et al. (2020). North American birds require mitigation and adaptation to reduce vulnerability to climate change. Conservation Science and Practice. <a href="https://doi.org/10.1111/csp2.242" target="_blank" rel="noopener">doi.org/10.1111/csp2.242</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r30">Galbraith, H., Jones, R., Park, R., Clough, J., Herrod-Julius, S., Harrington, B., and Page, G. (2002). Global climate change and sea level rise: potential losses of intertidal habitat for shorebirds. Waterbirds 25(2), 173. <a href="https://doi.org/10.1675/1524-4695(2002)025[0173:GCCASL]2.0.CO;2" target="_blank" rel="noopener">doi.org/10.1675/1524-4695(2002)025[0173:GCCASL]2.0.CO;2</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r31">Lau, M. (2022). Western snowy plovers could face multiple threats from climate change. Park Science 36(1), National Park Service. <a href="https://home.nps.gov/articles/000/western-snowy-plovers-could-face-multiple-threats-from-climate-change.htm" target="_blank" rel="noopener">nps.gov</a><span class="kind">Agency</span></li>
+        <li id="r32">Xerces Society (2026). Western monarch numbers remain at historic low. <a href="https://xerces.org/press/western-monarch-numbers-remain-at-historic-low" target="_blank" rel="noopener">xerces.org</a><span class="kind">Volunteer data</span></li>
+        <li id="r33">Xerces Society (2022). Western monarchs rebound to final tally of nearly 250,000 butterflies. <a href="https://xerces.org/press/western-monarchs-rebound-to-final-tally-of-nearly-250000-butterflies" target="_blank" rel="noopener">xerces.org</a><span class="kind">Volunteer data</span></li>
+        <li id="r34">Xerces Society (2023). Western monarch count tallies over 330,000 butterflies. <a href="https://xerces.org/press/western-monarch-count-tallies-over-330000-butterflies" target="_blank" rel="noopener">xerces.org</a><span class="kind">Volunteer data</span></li>
+        <li id="r35">Pelton, E.M., Schultz, C.B., Jepsen, S.J., Black, S.H., and Crone, E.E. (2019). Western monarch population plummets: status, probable causes, and recommended conservation actions. Frontiers in Ecology and Evolution 7, 258. <a href="https://doi.org/10.3389/fevo.2019.00258" target="_blank" rel="noopener">doi.org/10.3389/fevo.2019.00258</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r36">Crone, E.E., Pelton, E.M., Brown, L.M., Thomas, C.C., and Schultz, C.B. (2019). Why are monarch butterflies declining in the West? Understanding the importance of multiple correlated drivers. Ecological Applications 29, e01975. <a href="https://doi.org/10.1002/eap.1975" target="_blank" rel="noopener">doi.org/10.1002/eap.1975</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r37">U.S. Fish and Wildlife Service (2022). Reclassification of Morro shoulderband snail from endangered to threatened with section 4(d) rule. Federal Register 87, 6063–6077. <a href="https://fws.gov/policy/library/2022/2022-02008.html" target="_blank" rel="noopener">fws.gov</a><span class="kind">Agency</span></li>
+        <li id="r38">County of San Luis Obispo (2024). Los Osos Habitat Conservation Plan, Appendix B: covered species profiles. <a href="https://www.slocounty.ca.gov/departments/planning-building/forms-documents/communities-villages-forms-and-documents/los-osos-planning-documents/los-osos-habitat-conservation-plan/lohcp-appendices/appendix-b-covered-species-profile" target="_blank" rel="noopener">slocounty.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r39">Hopkins, J., Bean, T., and Villablanca, F. (2023). Determining extinction for small cryptic species: the Morro Bay kangaroo rat. Diversity 15(2), 245. <a href="https://doi.org/10.3390/d15020245" target="_blank" rel="noopener">doi.org/10.3390/d15020245</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r40">California Department of Fish and Wildlife (2025). Morro manzanita species review: how you can help. CNDDB News. <a href="https://wildlife.ca.gov/Data/CNDDB/News/morro-manzanita-species-review-how-you-can-help" target="_blank" rel="noopener">wildlife.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r41">NOAA Fisheries (2023). South-Central California Coast steelhead maintain threatened listing status. <a href="https://www.fisheries.noaa.gov/feature-story/south-central-california-coast-steelhead-maintain-threatened-listing-status" target="_blank" rel="noopener">fisheries.noaa.gov</a><span class="kind">Agency</span></li>
+        <li id="r42">Morro Bay National Estuary Program (2026). Do the estuary and watershed support a healthy population of steelhead? <a href="https://www.mbnep.org/do-the-estuary-and-watershed-support-a-healthy-population-of-steelhead-2026/" target="_blank" rel="noopener">mbnep.org</a><span class="kind">Agency</span></li>
+      </ol>
+
+      <h3>Fog and temperature</h3>
+      <ol start="43">
+        <li id="r43">Johnstone, J.A., and Dawson, T.E. (2010). Climatic context and ecological implications of summer fog decline in the coast redwood region. PNAS 107(10), 4533–4538. <a href="https://doi.org/10.1073/pnas.0915062107" target="_blank" rel="noopener">doi.org/10.1073/pnas.0915062107</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r44">Schwartz, R.E., Gershunov, A., Iacobellis, S.F., and Cayan, D.R. (2014). North American west coast summer low cloudiness: broadscale variability associated with sea surface temperature. Geophysical Research Letters 41, 3307–3314. <a href="https://doi.org/10.1002/2014GL059825" target="_blank" rel="noopener">doi.org/10.1002/2014GL059825</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r45">Williams, A.P., Schwartz, R.E., Iacobellis, S., et al. (2015). Urbanization causes increased cloud base height and decreased fog in coastal Southern California. Geophysical Research Letters 42, 1527–1536. <a href="https://doi.org/10.1002/2015GL063266" target="_blank" rel="noopener">doi.org/10.1002/2015GL063266</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r46">Torregrosa, A., O'Brien, T.A., and Faloona, I.C. (2014). Coastal fog, climate change, and the environment. Eos 95(50), 473–474. <a href="https://doi.org/10.1002/2014EO500001" target="_blank" rel="noopener">doi.org/10.1002/2014EO500001</a><span class="kind">Science feature</span></li>
+        <li id="r47">Frankson, R., Stevens, L.E., Kunkel, K.E., et al. (2022). California State Climate Summary 2022. NOAA Technical Report NESDIS 150-CA. <a href="https://statesummaries.ncics.org/chapter/ca/" target="_blank" rel="noopener">statesummaries.ncics.org</a><span class="kind">Agency</span></li>
+        <li id="r48">California Office of Environmental Health Hazard Assessment (2022). Indicators of Climate Change in California. <a href="https://oehha.ca.gov/media/climatesection2022.pdf" target="_blank" rel="noopener">oehha.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r49">Ascent Environmental and partners (2021). Resilient SLO: Climate Change Hazards and Vulnerabilities Report (draft), for the City of San Luis Obispo. <a href="https://slocity.org/home/showpublisheddocument/33504/638054981498730000" target="_blank" rel="noopener">slocity.org</a><span class="kind">Report</span></li>
+      </ol>
+
+      <h3>Rain, drought, and fire</h3>
+      <ol start="50">
+        <li id="r50">Swain, D.L., Langenbrunner, B., Neelin, J.D., and Hall, A. (2018). Increasing precipitation volatility in twenty-first-century California. Nature Climate Change 8, 427–433. <a href="https://doi.org/10.1038/s41558-018-0140-y" target="_blank" rel="noopener">doi.org/10.1038/s41558-018-0140-y</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r51">Gershunov, A., Shulgina, T., Clemesha, R.E.S., et al. (2019). Precipitation regime change in Western North America: the role of atmospheric rivers. Scientific Reports 9, 9944. <a href="https://doi.org/10.1038/s41598-019-46169-w" target="_blank" rel="noopener">doi.org/10.1038/s41598-019-46169-w</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r52">Huang, X., and Swain, D.L. (2022). Climate change is increasing the risk of a California megaflood. Science Advances, eabq0995. <a href="https://doi.org/10.1126/sciadv.abq0995" target="_blank" rel="noopener">doi.org/10.1126/sciadv.abq0995</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r53">Swain, D.L., Prein, A., Abatzoglou, J.T., et al. (2025). Hydroclimate volatility on a warming Earth. Nature Reviews Earth and Environment. <a href="https://doi.org/10.1038/s43017-024-00624-z" target="_blank" rel="noopener">doi.org/10.1038/s43017-024-00624-z</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r54">County of San Luis Obispo (2023). Storm wrap-up, January 9, 2023. <a href="https://www.slocounty.ca.gov/departments/administrative-office/featured-news/2023/storm-wrap-up-jan-9-2023" target="_blank" rel="noopener">slocounty.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r55">California Office of the State Fire Marshal. Fire Hazard Severity Zones. <a href="https://osfm.fire.ca.gov/fhsz" target="_blank" rel="noopener">osfm.fire.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r56">Solorzano, A. (2025). SLO County supervisors approve ordinance to adopt state-recommended fire hazard severity zones. KCBX. <a href="https://www.kcbx.org/kcbx-top-regional-stories/2025-04-08/slo-county-supervisors-approve-ordinance-to-adopt-state-recommended-fire-hazard-severity-zones" target="_blank" rel="noopener">kcbx.org</a><span class="kind">News</span></li>
+        <li id="r57">Williams, A.P., Gentine, P., Moritz, M.A., Roberts, D.A., and Abatzoglou, J.T. (2018). Effect of reduced summer cloud shading on evaporative demand and wildfire in coastal southern California. Geophysical Research Letters. <a href="https://doi.org/10.1029/2018GL077319" target="_blank" rel="noopener">doi.org/10.1029/2018GL077319</a><span class="kind">Peer-reviewed</span></li>
+      </ol>
+
+      <h3>The ocean</h3>
+      <ol start="58">
+        <li id="r58">Sievanen, L., Phillips, J., Colgan, C., et al. (2018). California's Coast and Ocean Summary Report. California's Fourth Climate Change Assessment, SUMCCCA4-2018-011. <a href="https://www.energy.ca.gov/sites/default/files/2019-11/Statewide_Reports-SUM-CCCA4-2018-011_OceanCoastSummary_ADA.pdf" target="_blank" rel="noopener">energy.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r59">Cavole, L.M., Demko, A.M., Diner, R.E., et al. (2016). Biological impacts of the 2013–2015 warm-water anomaly in the Northeast Pacific: winners, losers, and the future. Oceanography 29(2), 273–285. <a href="https://doi.org/10.5670/oceanog.2016.32" target="_blank" rel="noopener">doi.org/10.5670/oceanog.2016.32</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r60">Harvell, C.D., Montecino-Latorre, D., Caldwell, J.M., et al. (2019). Disease epidemic and a marine heat wave are associated with the continental-scale collapse of a pivotal predator (Pycnopodia helianthoides). Science Advances 5, eaau7042. <a href="https://doi.org/10.1126/sciadv.aau7042" target="_blank" rel="noopener">doi.org/10.1126/sciadv.aau7042</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r61">McCabe, R.M., Hickey, B.M., Kudela, R.M., et al. (2016). An unprecedented coastwide toxic algal bloom linked to anomalous ocean conditions. Geophysical Research Letters 43, 10366–10376. <a href="https://doi.org/10.1002/2016GL070023" target="_blank" rel="noopener">doi.org/10.1002/2016GL070023</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r62">KCBX (2015). State delays crab season over persistence of deadly toxin. <a href="https://www.kcbx.org/health/2015-11-04/update-state-delays-crab-season-over-persistence-of-deadly-toxin" target="_blank" rel="noopener">kcbx.org</a><span class="kind">News</span></li>
+        <li id="r63">Frölicher, T.L., Fischer, E.M., and Gruber, N. (2018). Marine heatwaves under global warming. Nature 560, 360–364. <a href="https://doi.org/10.1038/s41586-018-0383-9" target="_blank" rel="noopener">doi.org/10.1038/s41586-018-0383-9</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r64">Rykaczewski, R.R., Dunne, J.P., Sydeman, W.J., et al. (2015). Poleward displacement of coastal upwelling-favorable winds in the ocean's eastern boundary currents through the 21st century. Geophysical Research Letters 42, 6424–6431. <a href="https://doi.org/10.1002/2015GL064694" target="_blank" rel="noopener">doi.org/10.1002/2015GL064694</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r65">NOAA Fisheries (2026). Upwelling-fueled productive West Coast ocean holding warm waters offshore in 2025. <a href="https://www.fisheries.noaa.gov/feature-story/upwelling-fueled-productive-west-coast-ocean-holding-warm-waters-offshore-2025" target="_blank" rel="noopener">fisheries.noaa.gov</a><span class="kind">Agency</span></li>
+        <li id="r66">Feely, R.A., Sabine, C.L., Hernandez-Ayon, J.M., Ianson, D., and Hales, B. (2008). Evidence for upwelling of corrosive "acidified" water onto the continental shelf. Science 320, 1490–1492. <a href="https://doi.org/10.1126/science.1155676" target="_blank" rel="noopener">doi.org/10.1126/science.1155676</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r67">California Ocean Protection Council (2026). Ocean acidification. California Coast and Ocean Report. <a href="https://opc.ca.gov/wp-content/uploads/2026/03/Ocean-Acidification.pdf" target="_blank" rel="noopener">opc.ca.gov</a><span class="kind">Agency</span></li>
+        <li id="r68">Walter, R.K., Huie, S.A., Abraham, J.C.P., et al. (2022). Seasonal controls on nearshore dissolved oxygen variability and hypoxia in a coastal embayment. Estuarine, Coastal and Shelf Science 278, 108123. <a href="https://doi.org/10.1016/j.ecss.2022.108123" target="_blank" rel="noopener">doi.org/10.1016/j.ecss.2022.108123</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r69">Rennie, V. (2026). Shell-shocked: local oyster farmers confront a changing climate. KSBY. <a href="https://ksby.com/morro-bay/shell-shocked-local-oyster-farmers-confront-a-changing-climate" target="_blank" rel="noopener">ksby.com</a><span class="kind">News</span></li>
+        <li id="r70">U.S. Fish and Wildlife Service (undated). Southern Sea Otter Stock Assessment Report. <a href="https://www.fws.gov/sites/default/files/documents/southern-sea-otter-stock-assessment-report.pdf" target="_blank" rel="noopener">fws.gov</a><span class="kind">Agency</span></li>
+        <li id="r71">Moxley, J.H., Nicholson, T.E., Van Houtan, K.S., and Jorgensen, S.J. (2019). Non-trophic impacts from white sharks complicate population recovery for sea otters. Ecology and Evolution. <a href="https://doi.org/10.1002/ece3.5209" target="_blank" rel="noopener">doi.org/10.1002/ece3.5209</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r72">Rogers-Bennett, L., and Catton, C.A. (2019). Marine heat wave and multiple stressors tip bull kelp forest to sea urchin barrens. Scientific Reports 9, 15050. <a href="https://doi.org/10.1038/s41598-019-51114-y" target="_blank" rel="noopener">doi.org/10.1038/s41598-019-51114-y</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r73">California Ocean Protection Council (2021). Interim Action Plan for Protecting and Restoring California's Kelp Forests. <a href="https://www.opc.ca.gov/webmaster/ftp/pdf/agenda_items/20210216/Item7_KelpActionPlan_FINAL.pdf" target="_blank" rel="noopener">opc.ca.gov</a><span class="kind">Agency</span></li>
+      </ol>
+
+      <h3>Water under our feet</h3>
+      <ol start="74">
+        <li id="r74">Cleath-Harris Geologists (2026). Los Osos Basin Plan Groundwater Monitoring Program, 2025 Annual Report, for the Los Osos Basin Management Committee. <a href="https://lobmc.specialdistrict.org/files/6fa6cea5a/2025+Los+Osos+AR+Final+%281%29.pdf" target="_blank" rel="noopener">lobmc.specialdistrict.org</a><span class="kind">Report</span></li>
+        <li id="r75">Cleath-Harris Geologists (2024). Los Osos Basin Plan Groundwater Monitoring Program, 2023 Annual Monitoring Report, for the Los Osos Basin Management Committee. <a href="https://lobmc.specialdistrict.org/files/7f6ad8908/2023_LOBMC_Final_AR_062524.pdf" target="_blank" rel="noopener">lobmc.specialdistrict.org</a><span class="kind">Report</span></li>
+        <li id="r76">Heimel, D. (2021). Basin Management Committee staff report on the sustainable yield metric, attached to Los Osos Community Services District Utility Advisory Committee Agenda Item 3 (cover memo by R. Munds). <a href="https://losososcsd.specialdistrict.org/files/9fba56bde/Agenda+Item+3+-+BMC+Update+-+Sustainable+Yield+Metric.pdf" target="_blank" rel="noopener">losososcsd.specialdistrict.org</a><span class="kind">Agency</span></li>
+        <li id="r77">Yates, E.B., and Wiese, J.H. (1988). Hydrogeology and water resources of the Los Osos Valley ground-water basin, San Luis Obispo County, California. USGS Water-Resources Investigations Report 88-4081. <a href="https://doi.org/10.3133/wri884081" target="_blank" rel="noopener">doi.org/10.3133/wri884081</a><span class="kind">Agency</span></li>
+        <li id="r78">Befus, K.M., Barnard, P.L., Hoover, D.J., Finzi Hart, J.A., and Voss, C.I. (2020). Increasing threat of coastal groundwater hazards from sea-level rise in California. Nature Climate Change 10, 946–952. <a href="https://doi.org/10.1038/s41558-020-0874-1" target="_blank" rel="noopener">doi.org/10.1038/s41558-020-0874-1</a><span class="kind">Peer-reviewed</span></li>
+      </ol>
+
+      <h3>El Niño and La Niña</h3>
+      <ol start="79">
+        <li id="r79">NOAA Climate.gov. El Niño and La Niña frequently asked questions. <a href="https://www.climate.gov/news-features/understanding-climate/el-nino-and-la-nina-frequently-asked-questions" target="_blank" rel="noopener">climate.gov</a><span class="kind">Agency</span></li>
+        <li id="r80">NOAA Climate Prediction Center (2026). ENSO diagnostic discussion, issued December 10, 2026. <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank" rel="noopener">cpc.ncep.noaa.gov</a><span class="kind">Agency</span></li>
+        <li id="r81">Jong, B.-T., Ting, M., and Seager, R. (2016). El Niño's impact on California precipitation: seasonality, regionality, and El Niño intensity. Environmental Research Letters 11(5), 054021. <a href="https://doi.org/10.1088/1748-9326/11/5/054021" target="_blank" rel="noopener">doi.org/10.1088/1748-9326/11/5/054021</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r82">Barnard, P.L., et al. (2017). Extreme oceanographic forcing and coastal response due to the 2015–2016 El Niño. Nature Communications 8, 14365. <a href="https://doi.org/10.1038/ncomms14365" target="_blank" rel="noopener">doi.org/10.1038/ncomms14365</a><span class="kind">Peer-reviewed</span></li>
+        <li id="r83">NOAA Fisheries (2026). Ways El Niño and a large marine heatwave could affect West Coast marine species. <a href="https://www.fisheries.noaa.gov/feature-story/7-ways-el-nino-and-large-marine-heatwave-could-affect-west-coast-marine-species" target="_blank" rel="noopener">fisheries.noaa.gov</a><span class="kind">Agency</span></li>
+        <li id="r84">NOAA Climate.gov (2021). ENSO and climate change: what does the new IPCC report say? Summarizing IPCC Sixth Assessment Report. <a href="https://www.climate.gov/news-features/blogs/enso/enso-and-climate-change-what-does-new-ipcc-report-say" target="_blank" rel="noopener">climate.gov</a><span class="kind">Agency</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap measure" style="display:grid;gap:10px">
+    <p><strong style="color:var(--ink)">About this.</strong> I'm Juliana. I grew up in Los Osos and I study Earth science at CU Boulder. I put this together for neighbors who want the facts without the spin, and everything traces back to the sources listed above. Last updated December 2026.</p>
+    <p>Science keeps moving. If you catch an error or know of newer work, tell me.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function text(parent, x, y, s, cls, anchor) {
+    const t = el('text', { x: x, y: y, class: cls || '', 'text-anchor': anchor || 'start' }, parent);
+    t.textContent = s;
+    return t;
+  }
+  const fmt = n => n.toLocaleString('en-US');
+
+  /* ---------- Horizontal bar chart ---------- */
+  function hbars(id, rows, opt) {
+    const svg = document.getElementById(id);
+    if (!svg) return;
+    const W = Math.max(260, Math.round(svg.getBoundingClientRect().width || 520));
+    const labW = W < 400 ? 78 : 96;
+    const room = opt.room || 96;
+    const rowH = 32, top = 6, bot = 26;
+    const H = top + rows.length * rowH + bot;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('height', H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const x0 = labW, x1 = W - room;
+    const x = v => x0 + (v / opt.max) * (x1 - x0);
+    opt.ticks.forEach(t => {
+      el('line', { x1: x(t), x2: x(t), y1: top, y2: H - bot, class: 'grid' }, svg);
+      text(svg, x(t), H - 8, opt.tickFmt ? opt.tickFmt(t) : fmt(t), '', 'middle');
+    });
+    el('line', { x1: x0, x2: x0, y1: top, y2: H - bot, class: 'axis' }, svg);
+    rows.forEach((r, i) => {
+      const cy = top + i * rowH + rowH / 2;
+      text(svg, x0 - 8, cy + 4, r.label, 'rowlab', 'end');
+      const w = Math.max(2, x(r.value) - x0);
+      el('rect', { x: x0, y: cy - 8, width: w, height: 16, rx: 2, class: opt.cls }, svg);
+      text(svg, x0 + w + 6, cy + 4, r.text, 'val', 'start');
+    });
+  }
+
+  /* ---------- Vertical bar chart with goal line ---------- */
+  function vbars(id, rows, opt) {
+    const svg = document.getElementById(id);
+    if (!svg) return;
+    const W = Math.max(220, Math.round(svg.getBoundingClientRect().width || 300));
+    const H = 190, l = 34, r = 8, t = 18, b = 24;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('height', H);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const y = v => H - b - (v / opt.max) * (H - t - b);
+    opt.ticks.forEach(v => {
+      el('line', { x1: l, x2: W - r, y1: y(v), y2: y(v), class: 'grid' }, svg);
+      text(svg, l - 6, y(v) + 4, String(v), '', 'end');
+    });
+    const slot = (W - l - r) / rows.length;
+    const bw = Math.min(34, slot * 0.55);
+    rows.forEach((d, i) => {
+      const cx = l + slot * i + slot / 2;
+      el('rect', { x: cx - bw / 2, y: y(d.value), width: bw, height: y(0) - y(d.value), rx: 2, class: opt.cls }, svg);
+      text(svg, cx, y(d.value) - 5, String(d.value), 'val', 'middle');
+      text(svg, cx, H - 6, d.label, '', 'middle');
+    });
+    el('line', { x1: l, x2: W - r, y1: y(opt.goal), y2: y(opt.goal), class: 'goal' }, svg);
+  }
+
+  function drawCharts() {
+    hbars('chart-eelgrass', [
+      { label: '2007', value: 344, text: '344' },
+      { label: '2017', value: 13, text: '13' },
+      { label: '2019', value: 40, text: '37 to 42' },
+      { label: '2020', value: 146, text: '146' },
+      { label: '2021', value: 500, text: '500' },
+      { label: '2023', value: 750, text: '750' }
+    ], { max: 800, ticks: [0, 200, 400, 600, 800], cls: 'bar-eelgrass', room: 70 });
+
+    hbars('chart-brant', [
+      { label: '1930s–60s', value: 11800, text: 'up to 11,800' },
+      { label: '1997', value: 700, text: 'under 700' },
+      { label: '2001', value: 4600, text: '4,600' },
+      { label: '2016–17', value: 319, text: '319' },
+      { label: '2025 survey', value: 990, text: 'about 1,000' }
+    ], { max: 12000, ticks: [0, 4000, 8000, 12000], cls: 'bar-brant', room: 96 });
+
+    hbars('chart-monarch', [
+      { label: '2020', value: 1901, text: '1,901' },
+      { label: '2021', value: 247237, text: '247,237' },
+      { label: '2022', value: 335479, text: '335,479' },
+      { label: '2024', value: 9119, text: '9,119' },
+      { label: '2025', value: 12260, text: '12,260' }
+    ], { max: 350000, ticks: [0, 100000, 200000, 300000], tickFmt: t => t === 0 ? '0' : (t / 1000) + 'k', cls: 'bar-monarch', room: 70 });
+
+    vbars('chart-cl', [
+      { label: '2022', value: 184 }, { label: '2023', value: 199 },
+      { label: '2024', value: 249 }, { label: '2025', value: 230 }
+    ], { max: 300, ticks: [0, 100, 200, 300], goal: 100, goalLabel: 'goal', cls: 'bar-salt' });
+
+    vbars('chart-wl', [
+      { label: '2022', value: 2.5 }, { label: '2023', value: 4.3 },
+      { label: '2024', value: 4.1 }, { label: '2025', value: 3.5 }
+    ], { max: 10, ticks: [0, 2, 4, 6, 8, 10], goal: 8, goalLabel: 'goal', cls: 'bar-water' });
+  }
+
+  /* ---------- Sea level explorer ---------- */
+  const SL = {
+    2050: { low: 0.3, il: 0.5, int: 0.6, ih: 0.9, high: 1.1 },
+    2100: { low: 0.6, il: 1.2, int: 2.8, ih: 4.5, high: 6.3 }
+  };
+  const SCEN = [
+    { k: 'low', name: 'Low', desc: 'Today’s rate continues with no speedup. Sea level rise has already sped up, so the state calls this the lower edge of what is plausible. The chance of exceeding it is 90 percent or more.' },
+    { k: 'il', name: 'Intermediate-Low', desc: 'The low end of the likely range for 2100.' },
+    { k: 'int', name: 'Intermediate', desc: 'The high end of the likely range for 2100. The state calls this the most likely path through 2050.' },
+    { k: 'ih', name: 'Intermediate-High', desc: 'Reaching it would most likely take rapid ice-sheet loss. At 3°C of warming the chance of exceeding it is about 0.1 percent. Under very high emissions with ice-sheet instability, that chance rises to about 20 percent.' },
+    { k: 'high', name: 'High', desc: 'A physically plausible worst case if ice sheets collapse quickly. Scientists cannot assign it a probability.' }
+  ];
+  let year = 2100, scen = 'int';
+  const staff = document.getElementById('staff');
+  const FT_MAX = 7, Y0 = 380, YT = 20;
+  const yft = f => Y0 - (f / FT_MAX) * (Y0 - YT);
+  let waterRect, surfLine, bandG, markG;
+
+  function buildStaff() {
+    el('rect', { x: 58, y: YT - 8, width: 52, height: Y0 - YT + 16, rx: 2, class: 'board' }, staff);
+    for (let i = 0; i <= FT_MAX * 10; i++) {
+      const f = i / 10, yy = yft(f);
+      const len = i % 10 === 0 ? 30 : (i % 5 === 0 ? 20 : 11);
+      el('line', { x1: 62, x2: 62 + len, y1: yy, y2: yy, class: 'tick' }, staff);
+      if (i % 10 === 0) text(staff, 104, yy + 4, String(f), 'num', 'end');
+    }
+    waterRect = el('rect', { x: 0, y: 0, width: 200, height: 420, class: 'water' }, staff);
+    surfLine = el('line', { x1: 0, x2: 200, y1: 0, y2: 0, class: 'surface' }, staff);
+    markG = el('g', {}, staff);
+    bandG = el('g', {}, staff);
+    text(staff, 4, YT + 4, 'ft', 'num', 'start');
+  }
+
+  function renderStaff() {
+    const v = SL[year][scen];
+    const yy = yft(v);
+    waterRect.style.transform = `translateY(${yy}px)`;
+    surfLine.style.transform = `translateY(${yy}px)`;
+    while (markG.firstChild) markG.removeChild(markG.firstChild);
+    SCEN.forEach(s => {
+      const m = yft(SL[year][s.k]);
+      el('line', { x1: 112, x2: 124, y1: m, y2: m, class: 'mark' }, markG);
+    });
+    while (bandG.firstChild) bandG.removeChild(bandG.firstChild);
+    if (year === 2100) {
+      const a = yft(2.8), b = yft(1.2);
+      el('rect', { x: 128, y: a, width: 6, height: b - a, rx: 2, class: 'band' }, bandG);
+      const lab = text(bandG, 140, (a + b) / 2 - 4, 'likely', 'bandlab', 'start');
+      text(bandG, 140, (a + b) / 2 + 9, 'range', 'bandlab', 'start');
+    }
+  }
+
+  function renderList() {
+    const list = document.getElementById('sclist');
+    list.innerHTML = '';
+    SCEN.forEach(s => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sc';
+      b.id = 'sc-' + s.k;
+      b.setAttribute('aria-pressed', String(s.k === scen));
+      const v = SL[year][s.k];
+      let tag = '';
+      if (year === 2100 && (s.k === 'il' || s.k === 'int')) tag = '<span class="likely">' + (s.k === 'il' ? 'Likely range, low end' : 'Likely range, high end') + '</span>';
+      if (year === 2050 && s.k === 'int') tag = '<span class="likely">Most likely by 2050</span>';
+      b.innerHTML = '<span class="nm">' + s.name + '</span><span class="v">' + v.toFixed(1) + ' ft</span>' + tag;
+      b.addEventListener('click', () => { scen = s.k; update(); });
+      list.appendChild(b);
+    });
+  }
+
+  function update() {
+    const v = SL[year][scen];
+    document.getElementById('slr-big').textContent = v.toFixed(1) + ' ft';
+    document.getElementById('slr-small').textContent = 'about ' + Math.round(v * 12) + ' inches by ' + year;
+    const s = SCEN.find(z => z.k === scen);
+    document.getElementById('slr-desc').innerHTML = '<strong>' + s.name + ', ' + year + '.</strong> ' + s.desc;
+    document.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.year) === year)));
+    renderList();
+    renderStaff();
+  }
+
+  if (staff) {
+    buildStaff();
+    document.querySelectorAll('[data-year]').forEach(b => b.addEventListener('click', () => { year = Number(b.dataset.year); update(); }));
+    update();
+  }
+
+  /* ---------- Heat days ---------- */
+  const HEAT = [
+    { place: 'San Luis Obispo County average', hist: 4.3, low: 26, high: 50 },
+    { place: 'City of San Luis Obispo', hist: 4, low: 10, high: 18 }
+  ];
+  let heatS = 'high';
+  function renderHeat() {
+    const wrap = document.getElementById('heatrows');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    HEAT.forEach(h => {
+      const row = document.createElement('div');
+      row.className = 'heatrow';
+      const fut = h[heatS];
+      const base = Math.round(h.hist);
+      row.innerHTML = '<div class="top"><span>' + h.place + '</span><span class="n">' + (h.hist % 1 ? h.hist.toFixed(1) : h.hist) + ' → ' + fut + ' days</span></div>';
+      const dots = document.createElement('div');
+      dots.className = 'dots';
+      dots.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < fut; i++) {
+        const d = document.createElement('i');
+        d.className = i < base ? 'dot' : 'dot add';
+        dots.appendChild(d);
+      }
+      row.appendChild(dots);
+      wrap.appendChild(row);
+    });
+    document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === heatS)));
+  }
+  document.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { heatS = b.dataset.s; renderHeat(); }));
+  renderHeat();
+
+  /* ---------- El Niño / La Niña ---------- */
+  const ensoSvg = document.getElementById('enso-schem');
+  let ensoWarm, ensoCool, ensoWind, ensoUp, ensoTemp;
+  const EFFECTS = {
+    nino: [
+      ['Ocean here', 'Warmer'],
+      ['Upwelling', 'Weaker'],
+      ['Winter sea level', 'Higher, up to about 1 foot above normal'],
+      ['Winter waves', 'Bigger, more erosion'],
+      ['Rain here', 'Uncertain. Reliable only in Southern California'],
+      ['Sea life', 'Warm-water species move in, food web strained']
+    ],
+    nina: [
+      ['Ocean here', 'Cooler'],
+      ['Upwelling', 'Stronger'],
+      ['Winter sea level', 'Near or below normal'],
+      ['Winter waves', 'Closer to normal'],
+      ['Rain here', 'Uncertain. La Niña dries the Northwest, not reliably here'],
+      ['Sea life', 'Cold and food-rich water']
+    ]
+  };
+  function chevron(x, y, parent) {
+    el('polyline', { points: (x+7)+','+(y-5)+' '+x+','+y+' '+(x+7)+','+(y+5), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent);
+  }
+  function buildEnso() {
+    if (!ensoSvg) return;
+    el('rect', { x: 0, y: 0, width: 360, height: 56, class: 'enso-sky' }, ensoSvg);
+    el('rect', { x: 24, y: 56, width: 312, height: 128, class: 'enso-deep' }, ensoSvg);
+    ensoWarm = el('rect', { x: 24, y: 56, width: 300, height: 28, fill: 'var(--elnino)' }, ensoSvg);
+    ensoCool = el('rect', { x: 324, y: 56, width: 12, height: 28, fill: 'var(--tide)' }, ensoSvg);
+    el('line', { x1: 24, x2: 336, y1: 56, y2: 56, stroke: 'var(--ink-soft)', 'stroke-width': 1 }, ensoSvg);
+    ensoWind = el('g', {}, ensoSvg);
+    [60, 110, 160, 210, 260].forEach(x => chevron(x, 42, ensoWind));
+    ensoUp = el('g', {}, ensoSvg);
+    el('line', { x1: 316, x2: 316, y1: 166, y2: 92, stroke: 'var(--tide)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, ensoUp);
+    el('polyline', { points: '310,100 316,90 322,100', fill: 'none', stroke: 'var(--tide)', 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, ensoUp);
+    text(ensoSvg, 30, 22, 'Trade winds', 'enso-lab', 'start');
+    text(ensoSvg, 28, 202, 'West Pacific', 'enso-lab', 'start');
+    text(ensoSvg, 332, 202, 'California coast', 'enso-lab', 'end');
+    ensoTemp = text(ensoSvg, 332, 46, 'Warmer', 'enso-temp', 'end');
+  }
+  function renderEnso(phase) {
+    const nino = phase === 'nino';
+    const warmW = nino ? 300 : 150;
+    ensoWarm.setAttribute('width', warmW);
+    ensoCool.setAttribute('x', 24 + warmW);
+    ensoCool.setAttribute('width', 312 - warmW);
+    ensoWind.style.opacity = nino ? 0.28 : 1;
+    ensoUp.style.opacity = nino ? 0.2 : 1;
+    ensoTemp.textContent = nino ? 'Warmer' : 'Cooler';
+    ensoTemp.setAttribute('fill', nino ? 'var(--elnino)' : 'var(--tide)');
+    const box = document.getElementById('enso-effects');
+    box.innerHTML = '';
+    EFFECTS[phase].forEach(pair => {
+      const row = document.createElement('div');
+      const k = document.createElement('span'); k.className = 'k'; k.textContent = pair[0];
+      const v = document.createElement('span'); v.textContent = pair[1];
+      row.appendChild(k); row.appendChild(v);
+      box.appendChild(row);
+    });
+    document.querySelectorAll('[data-enso]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.enso === phase)));
+  }
+  if (ensoSvg) {
+    buildEnso();
+    document.querySelectorAll('[data-enso]').forEach(b => b.addEventListener('click', () => renderEnso(b.dataset.enso)));
+    renderEnso('nino');
+  }
+
+  /* ---------- Flood map (NOAA Sea Level Rise, live tiles) ---------- */
+  (function () {
+    const elMap = document.getElementById('floodmap');
+    if (!elMap || typeof L === 'undefined') return;
+    const map = L.map('floodmap', { scrollWheelZoom: false }).setView([35.345, -120.83], 13);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {maxZoom: 18, attribution: 'Tiles &copy; Esri'}).addTo(map);
+    
+    let flood = null;
+    function setFt(ft) {
+      if (flood) { map.removeLayer(flood); }
+      flood = L.tileLayer('https://coast.noaa.gov/arcgis/rest/services/dc_slr/slr_' + ft + 'ft/MapServer/tile/{z}/{y}/{x}', {
+        opacity: 0.55, maxNativeZoom: 16, maxZoom: 18, attribution: 'Flooding: NOAA Office for Coastal Management'
+      }).addTo(map);
+      document.querySelectorAll('#fllev [data-ft]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ft === String(ft))));
+    }
+    document.querySelectorAll('#fllev [data-ft]').forEach(b => b.addEventListener('click', () => setFt(b.dataset.ft)));
+    setFt('1');
+    setTimeout(() => map.invalidateSize(), 200);
+  })();
+
+  /* ---------- Stacking / superposition ---------- */
+  (function () {
+    const chipsBox = document.getElementById('stack-chips');
+    const waveSvg = document.getElementById('supwave');
+    if (!chipsBox || !waveSvg) return;
+    const FLOOD_FT = 3, TIDE = 5, RED = '#b4351f';
+    const DR = [
+      { name: 'King tide', ft: 1.2, on: true },
+      { name: 'Sea level rise, 2100', ft: 2.8, on: false },
+      { name: 'Strong El Ni\u00f1o', ft: 0.8, on: false },
+      { name: 'Marine heat wave', ft: 0.3, on: false }
+    ];
+    const total = () => DR.reduce((a, d) => a + (d.on ? d.ft : 0), 0);
+    const readEl = document.getElementById('stack-read');
+
+    DR.forEach(d => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(d.on));
+      b.innerHTML = d.name + ' <span class="ft">+' + d.ft.toFixed(1) + ' ft</span>';
+      b.addEventListener('click', () => { d.on = !d.on; b.setAttribute('aria-pressed', String(d.on)); render(); });
+      chipsBox.appendChild(b);
+    });
+
+    function renderRead() {
+      const on = DR.filter(d => d.on), t = total(), over = t - FLOOD_FT;
+      if (!on.length) { readEl.textContent = 'Nothing stacked yet. The water sits at today\u2019s high-tide line. Add a driver above.'; return; }
+      let s = on.map(d => d.name.toLowerCase() + ' ' + d.ft.toFixed(1)).join(' + ');
+      s = s.charAt(0).toUpperCase() + s.slice(1);
+      s += ' = <span class="tot">' + t.toFixed(1) + ' ft</span> above today\u2019s high tide. ';
+      s += over > 0.05 ? 'That is <span class="over">' + over.toFixed(1) + ' ft over the flood line.</span>' : 'Still under the flood line.';
+      readEl.innerHTML = s;
+    }
+
+    function renderWave() {
+      const W = Math.max(320, Math.round(waveSvg.getBoundingClientRect().width || 520));
+      const H = 240, padL = 108, padR = 14, padT = 16, padB = 24;
+      waveSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      waveSvg.setAttribute('height', H);
+      while (waveSvg.firstChild) waveSvg.removeChild(waveSvg.firstChild);
+      const FMIN = -3, FMAX = 8;
+      const yft = f => padT + (FMAX - f) / (FMAX - FMIN) * (H - padT - padB);
+      const x0 = padL, x1 = W - padR;
+      [-2, 0, 2, 4, 6].forEach(f => {
+        el('line', { x1: x0, x2: x1, y1: yft(f), y2: yft(f), class: 'gridln' }, waveSvg);
+        text(waveSvg, x0 - 8, yft(f) + 4, f + ' ft', '', 'end');
+      });
+      text(waveSvg, x0 - 8, yft(0) - 7, "today's high tide", '', 'end');
+      const t = total(), mid = t - TIDE / 2, amp = TIDE / 2, N = 220, pts = [];
+      let wave = '';
+      for (let i = 0; i <= N; i++) {
+        const x = x0 + (i / N) * (x1 - x0);
+        const f = mid + amp * Math.sin((i / N) * Math.PI * 6);
+        pts.push([x, f]);
+        wave += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + yft(f).toFixed(1) + ' ';
+      }
+      const base = yft(FMIN);
+      el('path', { d: wave + 'L' + x1 + ' ' + base + ' L' + x0 + ' ' + base + ' Z', class: 'water' }, waveSvg);
+      let fd = '', open = false;
+      pts.forEach(([x, f]) => {
+        if (f > FLOOD_FT) {
+          if (!open) { fd += 'M' + x.toFixed(1) + ' ' + yft(FLOOD_FT).toFixed(1) + ' '; open = true; }
+          fd += 'L' + x.toFixed(1) + ' ' + yft(f).toFixed(1) + ' ';
+        } else if (open) { fd += 'L' + x.toFixed(1) + ' ' + yft(FLOOD_FT).toFixed(1) + ' Z '; open = false; }
+      });
+      if (open) fd += 'L' + x1.toFixed(1) + ' ' + yft(FLOOD_FT).toFixed(1) + ' Z';
+      if (fd) el('path', { d: fd, class: 'floodarea' }, waveSvg);
+      el('path', { d: wave, class: 'wave' }, waveSvg);
+      el('line', { x1: x0, x2: x1, y1: yft(t), y2: yft(t), class: 'hiline' }, waveSvg);
+      text(waveSvg, x1, yft(t) - 5, 'stacked high, ' + t.toFixed(1) + ' ft', '', 'end');
+      el('line', { x1: x0, x2: x1, y1: yft(FLOOD_FT), y2: yft(FLOOD_FT), class: 'floodline' }, waveSvg);
+      text(waveSvg, x0 + 4, yft(FLOOD_FT) - 5, 'flood line', 'flood', 'start');
+    }
+
+    let smap = null, sflood = null;
+    function renderMap() {
+      if (typeof L === 'undefined') return;
+      if (!smap) {
+        const node = document.getElementById('stackmap');
+        if (!node) return;
+        smap = L.map('stackmap', { scrollWheelZoom: false }).setView([35.345, -120.83], 12);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles &copy; Esri' }).addTo(smap);
+        setTimeout(() => smap.invalidateSize(), 200);
+      }
+      let ft = Math.round(total());
+      if (ft < 0) ft = 0;
+      if (ft > 10) ft = 10;
+      if (sflood) smap.removeLayer(sflood);
+      sflood = L.tileLayer('https://coast.noaa.gov/arcgis/rest/services/dc_slr/slr_' + ft + 'ft/MapServer/tile/{z}/{y}/{x}', { opacity: 0.55, maxNativeZoom: 16, maxZoom: 18, attribution: 'Flooding: NOAA Office for Coastal Management' }).addTo(smap);
+    }
+
+    function render() { renderRead(); renderWave(); renderMap(); }
+    render();
+    let wt;
+    window.addEventListener('resize', () => { clearTimeout(wt); wt = setTimeout(renderWave, 150); });
+  })();
+
+  /* ---------- Draw + redraw on resize ---------- */
+  drawCharts();
+  let rt;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawCharts, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawCharts);
+})();
+</script>
+
+</body></html>
