@@ -499,6 +499,26 @@ a { color:#15509e; }
 .fllev { display: inline-flex; flex-wrap: wrap; gap: 2px; }
 .fllev button { font: inherit; font-size: 0.86rem; font-weight: 600; border: 0; background: transparent; color: #565656; padding: 7px 12px 9px; border-bottom: 2px solid transparent; cursor: pointer; }
 .fllev button[aria-pressed=true] { color: #141414; border-bottom-color: #15509e; }
+
+    /* Stacking / superposition */
+    .stack-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack-chips button { font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink-soft); border-radius: 999px; padding: 6px 13px; display: inline-flex; align-items: center; gap: 7px; line-height: 1.2; }
+    .stack-chips button .ft { font-weight: 700; }
+    .stack-chips button[aria-pressed=true] { border-color: var(--tide); color: var(--ink); background: color-mix(in srgb, var(--tide) 8%, var(--paper)); }
+    .stack-chips button[aria-pressed=true] .ft { color: var(--tide); }
+    .stack-read { font-size: 1.05rem; line-height: 1.55; }
+    .stack-read .tot { font-weight: 700; }
+    .stack-read .over { color: #b4351f; font-weight: 700; }
+    .supwave { width: 100%; height: auto; display: block; }
+    .supwave text { font-family: inherit; font-size: 12px; fill: var(--ink-soft); }
+    .supwave text.flood { fill: #b4351f; font-weight: 600; }
+    .supwave .water { fill: color-mix(in srgb, var(--tide) 15%, var(--paper)); }
+    .supwave .floodarea { fill: color-mix(in srgb, #b4351f 30%, transparent); }
+    .supwave .wave { fill: none; stroke: var(--tide); stroke-width: 2; }
+    .supwave .gridln { stroke: var(--line); stroke-width: 1; }
+    .supwave .hiline { stroke: var(--tide); stroke-width: 1.3; stroke-dasharray: 2 3; }
+    .supwave .floodline { stroke: #b4351f; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    #stackmap { height: 360px; width: 100%; border: 1px solid var(--line); background: #eef1f2; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -511,13 +531,10 @@ a { color:#15509e; }
 <header class="hero">
   <div class="wrap hero-text">
     <h1>What climate change means for Los Osos and Morro Bay</h1>
-    <p class="lede"> I grew up in Los Osos and I have watched this place change for 28 years. After Morro Bay High School, I got my BA in earth science at UC Berkeley and my MS in geology at CU Boulder, where I am now a PhD student. On my most recent trip home it hit me how little of what we actually know about our coast has reached the people who live here, at least in a form you can use.
-
-Most folks I talk to around town are asking the same thing. What is a warming world going to do to the bay, the fog, and the birds? So I went through the research and wrote down what it actually says, and where it still comes up short.
-
-I am not an oceanographer or a climatologist. Honestly, I study ice, glaciers and rock glaciers in high, cold places about as far from the California coast as you can get. What I am good at, after all that school, is reading research and condensing it down.
-
-One thing all that training drills in. A paper getting published does not mean everyone agrees, or that the question is closed. Science does not move in a straight line. Findings get revised, argued over, and sometimes overturned. So where the science here is still unsettled, I say so. Every claim links back to the study or the local record it came from, so you can follow it yourself..</p>
+    <p class="lede"> I grew up in Los Osos and I have watched this place change for 28 years. After Morro Bay High School, I got my BA in earth science at UC Berkeley and my MS in geology at CU Boulder, where I am now a PhD student. On my most recent trip home it hit me how little of what we actually know about our coast has reached the people who live here, at least in a form you can use.</p>
+    <p class="lede">Most folks I talk to around town are asking the same thing. What is a warming world going to do to the bay, the fog, and the birds? So I went through the research and wrote down what it actually says, and where it still comes up short.</p>
+    <p class="lede">I am not an oceanographer or a climatologist. Honestly, I study ice, glaciers and rock glaciers in high, cold places about as far from the California coast as you can get. What I am good at, after all that school, is reading research and condensing it down.</p>
+    <p class="lede">One thing all that training drills in. A paper getting published does not mean everyone agrees, or that the question is closed. Science does not move in a straight line. Findings get revised, argued over, and sometimes overturned. So where the science here is still unsettled, I say so. Every claim links back to the study or the local record it came from, so you can follow it yourself.</p>
     <p class="meta">Updated December 2026</p>
   </div>
   <svg class="skyline" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Silhouette of Morro Rock, the sandspit, and the chain of volcanic peaks behind the bay, with fog drifting across">
@@ -543,6 +560,7 @@ One thing all that training drills in. A paper getting published does not mean e
     <li><a href="#ocean">Ocean</a></li>
     <li><a href="#groundwater">Groundwater</a></li>
     <li><a href="#elnino">El Niño</a></li>
+    <li><a href="#stacking">When it stacks</a></li>
     <li><a href="#involved">Get involved</a></li>
     <li><a href="#sources">Sources</a></li>
   </ul>
@@ -1071,6 +1089,49 @@ One thing all that training drills in. A paper getting published does not mean e
     </div>
   </section>
 
+  <!-- STACKING -->
+  <section class="chapter" id="stacking" aria-labelledby="h-stack">
+    <div class="wrap">
+      <div class="chap-head">
+        <p class="tag">Why the water stacks up</p>
+        <h2 id="h-stack">When it all lines up</h2>
+      </div>
+      <div class="answer">
+        <span class="label">The short answer</span>
+        <p>The sea does not flood from one cause. It floods when several pile onto the same day. Slow sea level rise raises the baseline, a king tide lifts the water, a strong El Niño adds more, and a marine heat wave nudges it higher still. Climate change raises the floor under all of it, so a smaller coincidence now reaches the flood line. Toggle the drivers and watch the stack grow.</p>
+      </div>
+      <div class="stack-chips" id="stack-chips" role="group" aria-label="Water level drivers" style="margin-bottom:20px"></div>
+      <p class="stack-read" id="stack-read" style="margin:0 0 30px"></p>
+      <div class="chap-body">
+        <div class="col">
+          <figure class="fig" style="margin:0">
+            <h3>Stacking it up</h3>
+            <p class="sub">The daily tide rides on a baseline that each driver lifts. When the crests clear the flood line, the high tides flood.</p>
+            <svg class="supwave" id="supwave" viewBox="0 0 520 240" role="img" aria-label="Diagram of the daily tide riding on a baseline raised by sea level rise, king tides, El Niño and a marine heat wave, with a flood line"></svg>
+            <figcaption>Heights are feet above today's everyday high tide, and the numbers are illustrative. The tide here swings about 5 feet a day. A king tide reaches roughly a foot above the everyday high. A strong El Niño adds up to about a foot, carried up our coast by Kelvin waves. A warm spell adds a few inches. The flood line is a rough stand-in for where low streets start to go under.</figcaption>
+          </figure>
+        </div>
+        <div class="col">
+          <figure class="fig" style="margin:0">
+            <h3>Where it floods</h3>
+            <p class="sub">The map jumps to NOAA's flood layer nearest the stacked total. Pan and zoom.</p>
+            <div id="stackmap"></div>
+            <figcaption>The blue grows as you stack the drivers. Same screening model as the shoreline map. It shows the scale of flooding, not the exact edge, and leaves out waves and storms. Map data from NOAA Office for Coastal Management.</figcaption>
+          </figure>
+          <div class="unknown">
+            <span class="conf"><svg><use href="#i-unknown"/></svg>Keep in mind</span>
+            <ul>
+              <li>These are round, illustrative heights, not a forecast for one address.</li>
+              <li>Waves and storm surge stack on top of all this and push the water farther inland.</li>
+              <li>How often the pieces line up in the future depends on how fast the baseline rises.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="back" style="margin-top:32px"><a href="#questions">Back to the questions</a></p>
+    </div>
+  </section>
+
   <!-- INVOLVED -->
   <section class="chapter" id="involved" aria-labelledby="h-inv">
     <div class="wrap">
@@ -1536,6 +1597,103 @@ One thing all that training drills in. A paper getting published does not mean e
     document.querySelectorAll('#fllev [data-ft]').forEach(b => b.addEventListener('click', () => setFt(b.dataset.ft)));
     setFt('1');
     setTimeout(() => map.invalidateSize(), 200);
+  })();
+
+  /* ---------- Stacking / superposition ---------- */
+  (function () {
+    const chipsBox = document.getElementById('stack-chips');
+    const waveSvg = document.getElementById('supwave');
+    if (!chipsBox || !waveSvg) return;
+    const FLOOD_FT = 3, TIDE = 5, RED = '#b4351f';
+    const DR = [
+      { name: 'King tide', ft: 1.2, on: true },
+      { name: 'Sea level rise, 2100', ft: 2.8, on: false },
+      { name: 'Strong El Ni\u00f1o', ft: 0.8, on: false },
+      { name: 'Marine heat wave', ft: 0.3, on: false }
+    ];
+    const total = () => DR.reduce((a, d) => a + (d.on ? d.ft : 0), 0);
+    const readEl = document.getElementById('stack-read');
+
+    DR.forEach(d => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(d.on));
+      b.innerHTML = d.name + ' <span class="ft">+' + d.ft.toFixed(1) + ' ft</span>';
+      b.addEventListener('click', () => { d.on = !d.on; b.setAttribute('aria-pressed', String(d.on)); render(); });
+      chipsBox.appendChild(b);
+    });
+
+    function renderRead() {
+      const on = DR.filter(d => d.on), t = total(), over = t - FLOOD_FT;
+      if (!on.length) { readEl.textContent = 'Nothing stacked yet. The water sits at today\u2019s high-tide line. Add a driver above.'; return; }
+      let s = on.map(d => d.name.toLowerCase() + ' ' + d.ft.toFixed(1)).join(' + ');
+      s = s.charAt(0).toUpperCase() + s.slice(1);
+      s += ' = <span class="tot">' + t.toFixed(1) + ' ft</span> above today\u2019s high tide. ';
+      s += over > 0.05 ? 'That is <span class="over">' + over.toFixed(1) + ' ft over the flood line.</span>' : 'Still under the flood line.';
+      readEl.innerHTML = s;
+    }
+
+    function renderWave() {
+      const W = Math.max(320, Math.round(waveSvg.getBoundingClientRect().width || 520));
+      const H = 240, padL = 108, padR = 14, padT = 16, padB = 24;
+      waveSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      waveSvg.setAttribute('height', H);
+      while (waveSvg.firstChild) waveSvg.removeChild(waveSvg.firstChild);
+      const FMIN = -3, FMAX = 8;
+      const yft = f => padT + (FMAX - f) / (FMAX - FMIN) * (H - padT - padB);
+      const x0 = padL, x1 = W - padR;
+      [-2, 0, 2, 4, 6].forEach(f => {
+        el('line', { x1: x0, x2: x1, y1: yft(f), y2: yft(f), class: 'gridln' }, waveSvg);
+        text(waveSvg, x0 - 8, yft(f) + 4, f + ' ft', '', 'end');
+      });
+      text(waveSvg, x0 - 8, yft(0) - 7, "today's high tide", '', 'end');
+      const t = total(), mid = t - TIDE / 2, amp = TIDE / 2, N = 220, pts = [];
+      let wave = '';
+      for (let i = 0; i <= N; i++) {
+        const x = x0 + (i / N) * (x1 - x0);
+        const f = mid + amp * Math.sin((i / N) * Math.PI * 6);
+        pts.push([x, f]);
+        wave += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + yft(f).toFixed(1) + ' ';
+      }
+      const base = yft(FMIN);
+      el('path', { d: wave + 'L' + x1 + ' ' + base + ' L' + x0 + ' ' + base + ' Z', class: 'water' }, waveSvg);
+      let fd = '', open = false;
+      pts.forEach(([x, f]) => {
+        if (f > FLOOD_FT) {
+          if (!open) { fd += 'M' + x.toFixed(1) + ' ' + yft(FLOOD_FT).toFixed(1) + ' '; open = true; }
+          fd += 'L' + x.toFixed(1) + ' ' + yft(f).toFixed(1) + ' ';
+        } else if (open) { fd += 'L' + x.toFixed(1) + ' ' + yft(FLOOD_FT).toFixed(1) + ' Z '; open = false; }
+      });
+      if (open) fd += 'L' + x1.toFixed(1) + ' ' + yft(FLOOD_FT).toFixed(1) + ' Z';
+      if (fd) el('path', { d: fd, class: 'floodarea' }, waveSvg);
+      el('path', { d: wave, class: 'wave' }, waveSvg);
+      el('line', { x1: x0, x2: x1, y1: yft(t), y2: yft(t), class: 'hiline' }, waveSvg);
+      text(waveSvg, x1, yft(t) - 5, 'stacked high, ' + t.toFixed(1) + ' ft', '', 'end');
+      el('line', { x1: x0, x2: x1, y1: yft(FLOOD_FT), y2: yft(FLOOD_FT), class: 'floodline' }, waveSvg);
+      text(waveSvg, x0 + 4, yft(FLOOD_FT) - 5, 'flood line', 'flood', 'start');
+    }
+
+    let smap = null, sflood = null;
+    function renderMap() {
+      if (typeof L === 'undefined') return;
+      if (!smap) {
+        const node = document.getElementById('stackmap');
+        if (!node) return;
+        smap = L.map('stackmap', { scrollWheelZoom: false }).setView([35.345, -120.83], 12);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles &copy; Esri' }).addTo(smap);
+        setTimeout(() => smap.invalidateSize(), 200);
+      }
+      let ft = Math.round(total());
+      if (ft < 0) ft = 0;
+      if (ft > 10) ft = 10;
+      if (sflood) smap.removeLayer(sflood);
+      sflood = L.tileLayer('https://coast.noaa.gov/arcgis/rest/services/dc_slr/slr_' + ft + 'ft/MapServer/tile/{z}/{y}/{x}', { opacity: 0.55, maxNativeZoom: 16, maxZoom: 18, attribution: 'Flooding: NOAA Office for Coastal Management' }).addTo(smap);
+    }
+
+    function render() { renderRead(); renderWave(); renderMap(); }
+    render();
+    let wt;
+    window.addEventListener('resize', () => { clearTimeout(wt); wt = setTimeout(renderWave, 150); });
   })();
 
   /* ---------- Draw + redraw on resize ---------- */
